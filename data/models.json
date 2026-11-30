@@ -1,0 +1,22 @@
+[
+  {
+    "id": "midjourney",
+    "name": "Midjourney"
+  },
+  {
+    "id": "dall-e-3",
+    "name": "DALL-E 3"
+  },
+  {
+    "id": "stable-diffusion",
+    "name": "Stable Diffusion"
+  },
+  {
+    "id": "flux",
+    "name": "Flux"
+  },
+  {
+    "id": "model-1774498701247",
+    "name": "Seedream4.5"
+  }
+]

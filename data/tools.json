@@ -1,0 +1,201 @@
+[
+  {
+    "id": "outfit-change",
+    "name": "AI 模特换装",
+    "description": "AI智能换装，一键改变模特服装风格",
+    "icon": "Wand2",
+    "color": "bg-purple-500",
+    "category": "AI工具",
+    "href": "/tools/outfit-change",
+    "visible": true,
+    "order": 1,
+    "badge": "NEW"
+  },
+  {
+    "id": "text-to-speech",
+    "name": "文本转语音",
+    "description": "免费TTS工具，支持中英文多种语音，可调节语速音调",
+    "icon": "Volume2",
+    "color": "bg-green-500",
+    "category": "AI工具",
+    "href": "/tools/text-to-speech",
+    "visible": true,
+    "order": 2
+  },
+  {
+    "id": "slice-image",
+    "name": "详情页切图",
+    "description": "自由拖拽切割线，将长图切割成多个切片",
+    "icon": "Scissors",
+    "color": "bg-cyan-500",
+    "category": "图像工具",
+    "href": "/tools/slice-image",
+    "visible": true,
+    "order": 2
+  },
+  {
+    "id": "image-layered",
+    "name": "图片分层",
+    "description": "AI智能分层，将图片分成多个独立图层",
+    "icon": "Layers",
+    "color": "bg-fuchsia-500",
+    "category": "AI工具",
+    "href": "/tools/image-layered",
+    "visible": true,
+    "order": 3
+  },
+  {
+    "id": "pdf-tools",
+    "name": "PDF工具",
+    "description": "图片转PDF、PDF转图片、PDF转换、合并、拆分、压缩",
+    "icon": "FileText",
+    "color": "bg-orange-500",
+    "category": "文档工具",
+    "href": "/tools/pdf-tools",
+    "visible": true,
+    "order": 2
+  },
+  {
+    "id": "video-parser",
+    "name": "视频解析下载",
+    "description": "解析下载短视频",
+    "icon": "Video",
+    "color": "bg-rose-500",
+    "category": "媒体工具",
+    "href": "/tools/video-parser",
+    "visible": true,
+    "order": 2
+  },
+  {
+    "id": "image-compress",
+    "name": "图片压缩",
+    "description": "批量压缩图片大小",
+    "icon": "Image",
+    "color": "bg-pink-500",
+    "category": "图像工具",
+    "href": "/tools/image-compress",
+    "visible": true,
+    "order": 3
+  },
+  {
+    "id": "image-watermark",
+    "name": "图片加水印",
+    "description": "批量添加图片水印",
+    "icon": "Droplet",
+    "color": "bg-cyan-500",
+    "category": "图像工具",
+    "href": "/tools/image-watermark",
+    "visible": true,
+    "order": 4
+  },
+  {
+    "id": "nine-grid",
+    "name": "宫格切图",
+    "description": "将图片切分为4/9/16宫格，适合社交媒体发布",
+    "icon": "Grid3X3",
+    "color": "bg-teal-500",
+    "category": "图像工具",
+    "href": "/tools/nine-grid",
+    "visible": true,
+    "order": 5
+  },
+  {
+    "id": "qr-code",
+    "name": "二维码生成",
+    "description": "生成自定义二维码",
+    "icon": "QrCode",
+    "color": "bg-purple-500",
+    "category": "图像工具",
+    "href": "/tools/qr-code",
+    "visible": true,
+    "order": 6
+  },
+  {
+    "id": "media-sizes",
+    "name": "新媒体平台尺寸",
+    "description": "国内外主流平台头像、封面、背景图等尺寸规格",
+    "icon": "Ruler",
+    "color": "bg-violet-500",
+    "category": "查询工具",
+    "href": "/tools/media-sizes",
+    "visible": true,
+    "order": 7
+  },
+  {
+    "id": "video-params",
+    "name": "短视频制作参数",
+    "description": "分辨率、帧率、码率、字幕、封面等制作参数建议",
+    "icon": "Video",
+    "color": "bg-sky-500",
+    "category": "媒体工具",
+    "href": "/tools/video-params",
+    "visible": true,
+    "order": 8
+  },
+  {
+    "id": "prohibited-words",
+    "name": "违禁词检测",
+    "description": "检测文本中的违禁词，支持多平台、多行业",
+    "icon": "Shield",
+    "color": "bg-red-500",
+    "category": "查询工具",
+    "href": "/tools/prohibited-words",
+    "visible": true,
+    "order": 9
+  },
+  {
+    "id": "ad-sizes",
+    "name": "广告设计尺寸",
+    "description": "证件照、名片、易拉宝、海报、画册等广告物料尺寸规格",
+    "icon": "Layers",
+    "color": "bg-emerald-500",
+    "category": "查询工具",
+    "href": "/tools/ad-sizes",
+    "visible": true,
+    "order": 10
+  },
+  {
+    "id": "keyboard-shortcuts",
+    "name": "快捷键查询",
+    "description": "常用软件快捷键速查",
+    "icon": "Keyboard",
+    "color": "bg-indigo-500",
+    "category": "查询工具",
+    "href": "/tools/keyboard-shortcuts",
+    "visible": true,
+    "order": 11
+  },
+  {
+    "id": "phone-directory",
+    "name": "全国常用电话查询",
+    "description": "紧急电话、银行客服、快递物流等常用电话",
+    "icon": "Phone",
+    "color": "bg-green-500",
+    "category": "查询工具",
+    "href": "/tools/phone-directory",
+    "visible": true,
+    "order": 12
+  },
+  {
+    "id": "number-to-chinese",
+    "name": "数字转中文大写",
+    "description": "金额数字转大写",
+    "icon": "Type",
+    "color": "bg-amber-500",
+    "category": "实用工具",
+    "href": "/tools/number-to-chinese",
+    "visible": true,
+    "order": 13
+  },
+  {
+    "id": "unit-converter",
+    "name": "单位转换器",
+    "description": "常用单位快速转换",
+    "icon": "Calculator",
+    "color": "bg-blue-500",
+    "category": "实用工具",
+    "href": "/tools/unit-converter",
+    "visible": true,
+    "order": 14
+  }
+]

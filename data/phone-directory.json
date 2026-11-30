@@ -1,0 +1,208 @@
+{
+  "categories": [
+    {
+      "id": "emergency",
+      "name": "紧急求助",
+      "icon": "alert-triangle",
+      "phones": [
+        { "name": "报警电话", "number": "110", "description": "公安机关报警电话" },
+        { "name": "急救电话", "number": "120", "description": "医疗急救中心" },
+        { "name": "火警电话", "number": "119", "description": "消防救援报警" },
+        { "name": "交通事故", "number": "122", "description": "交通事故报警" },
+        { "name": "森林火警", "number": "12119", "description": "森林火灾报警" },
+        { "name": "水上求救", "number": "12395", "description": "水上搜救电话" }
+      ]
+    },
+    {
+      "id": "government",
+      "name": "政府服务",
+      "icon": "building-2",
+      "phones": [
+        { "name": "政务服务便民热线", "number": "12345", "description": "政府服务综合热线" },
+        { "name": "人力资源和社会保障", "number": "12333", "description": "社保、就业、劳动保障咨询" },
+        { "name": "住房公积金热线", "number": "12329", "description": "住房公积金查询与咨询" },
+        { "name": "纳税人服务热线", "number": "12366", "description": "税务咨询与纳税服务" },
+        { "name": "市场监管投诉举报", "number": "12315", "description": "消费者权益保护、市场监管" },
+        { "name": "食品药品投诉举报", "number": "12331", "description": "食品药品安全问题举报" },
+        { "name": "知识产权维权援助", "number": "12330", "description": "知识产权保护与咨询" },
+        { "name": "物价监督举报", "number": "12358", "description": "价格违法行为举报" },
+        { "name": "质量监督投诉", "number": "12365", "description": "产品质量问题投诉" },
+        { "name": "文化市场举报", "number": "12318", "description": "文化市场违法行为举报" },
+        { "name": "环保举报热线", "number": "12369", "description": "环境污染问题举报" },
+        { "name": "城管执法投诉", "number": "12319", "description": "城市管理问题投诉" },
+        { "name": "公共卫生热线", "number": "12320", "description": "公共卫生咨询服务" },
+        { "name": "商务举报投诉", "number": "12312", "description": "商务领域违法行为举报" },
+        { "name": "司法行政服务", "number": "12348", "description": "法律援助与咨询" },
+        { "name": "青少年服务热线", "number": "12355", "description": "青少年心理咨询与维权" },
+        { "name": "妇女维权热线", "number": "12338", "description": "妇女儿童权益保护" }
+      ]
+    },
+    {
+      "id": "communication",
+      "name": "通讯运营商",
+      "icon": "phone",
+      "phones": [
+        { "name": "中国移动客服", "number": "10086", "description": "中国移动客户服务" },
+        { "name": "中国联通客服", "number": "10010", "description": "中国联通客户服务" },
+        { "name": "中国电信客服", "number": "10000", "description": "中国电信客户服务" },
+        { "name": "中国广电客服", "number": "10099", "description": "中国广电客户服务" }
+      ]
+    },
+    {
+      "id": "bank",
+      "name": "银行客服",
+      "icon": "credit-card",
+      "phones": [
+        { "name": "中国人民银行", "number": "12363", "description": "金融消费者投诉热线" },
+        { "name": "工商银行", "number": "95588", "description": "中国工商银行客服" },
+        { "name": "农业银行", "number": "95599", "description": "中国农业银行客服" },
+        { "name": "中国银行", "number": "95566", "description": "中国银行客服" },
+        { "name": "建设银行", "number": "95533", "description": "中国建设银行客服" },
+        { "name": "交通银行", "number": "95559", "description": "交通银行客服" },
+        { "name": "邮储银行", "number": "95580", "description": "中国邮政储蓄银行客服" },
+        { "name": "招商银行", "number": "95555", "description": "招商银行客服" },
+        { "name": "浦发银行", "number": "95528", "description": "上海浦东发展银行客服" },
+        { "name": "民生银行", "number": "95568", "description": "中国民生银行客服" },
+        { "name": "兴业银行", "number": "95561", "description": "兴业银行客服" },
+        { "name": "光大银行", "number": "95595", "description": "中国光大银行客服" },
+        { "name": "中信银行", "number": "95558", "description": "中信银行客服" },
+        { "name": "平安银行", "number": "95511", "description": "平安银行客服" },
+        { "name": "华夏银行", "number": "95577", "description": "华夏银行客服" },
+        { "name": "广发银行", "number": "95508", "description": "广发银行客服" },
+        { "name": "北京银行", "number": "95526", "description": "北京银行客服" },
+        { "name": "上海银行", "number": "95594", "description": "上海银行客服" },
+        { "name": "银联客服", "number": "95516", "description": "中国银联客服热线" }
+      ]
+    },
+    {
+      "id": "insurance",
+      "name": "保险公司",
+      "icon": "shield",
+      "phones": [
+        { "name": "中国人保", "number": "95518", "description": "中国人民保险客服" },
+        { "name": "中国人寿", "number": "95519", "description": "中国人寿保险客服" },
+        { "name": "中国平安", "number": "95511", "description": "中国平安保险客服" },
+        { "name": "太平洋保险", "number": "95500", "description": "太平洋保险客服" },
+        { "name": "太平保险", "number": "95529", "description": "太平保险客服" },
+        { "name": "大地保险", "number": "95590", "description": "中国大地保险客服" },
+        { "name": "阳光保险", "number": "95510", "description": "阳光保险客服" },
+        { "name": "中华联合保险", "number": "95585", "description": "中华联合保险客服" },
+        { "name": "泰康人寿", "number": "95522", "description": "泰康人寿保险客服" },
+        { "name": "新华保险", "number": "95567", "description": "新华保险客服" }
+      ]
+    },
+    {
+      "id": "express",
+      "name": "快递物流",
+      "icon": "package",
+      "phones": [
+        { "name": "EMS快递", "number": "11183", "description": "中国邮政EMS客服" },
+        { "name": "顺丰速运", "number": "95338", "description": "顺丰快递客服" },
+        { "name": "中通快递", "number": "95311", "description": "中通快递客服" },
+        { "name": "圆通速递", "number": "95554", "description": "圆通快递客服" },
+        { "name": "申通快递", "number": "95543", "description": "申通快递客服" },
+        { "name": "韵达快递", "number": "95546", "description": "韵达快递客服" },
+        { "name": "百世快递", "number": "956036", "description": "百世快递客服" },
+        { "name": "极兔速递", "number": "95820", "description": "极兔快递客服" },
+        { "name": "德邦快递", "number": "95353", "description": "德邦快递客服" },
+        { "name": "京东物流", "number": "950616", "description": "京东物流客服" },
+        { "name": "菜鸟裹裹", "number": "400-178-7878", "description": "菜鸟客服热线" },
+        { "name": "中国邮政", "number": "11185", "description": "中国邮政客服" }
+      ]
+    },
+    {
+      "id": "travel",
+      "name": "出行交通",
+      "icon": "plane",
+      "phones": [
+        { "name": "铁路客服", "number": "12306", "description": "中国铁路客户服务" },
+        { "name": "中国国航", "number": "95583", "description": "中国国际航空客服" },
+        { "name": "南方航空", "number": "95539", "description": "中国南方航空客服" },
+        { "name": "东方航空", "number": "95530", "description": "中国东方航空客服" },
+        { "name": "海南航空", "number": "95339", "description": "海南航空客服" },
+        { "name": "厦门航空", "number": "95557", "description": "厦门航空客服" },
+        { "name": "深圳航空", "number": "95361", "description": "深圳航空客服" },
+        { "name": "四川航空", "number": "400-830-0999", "description": "四川航空客服" },
+        { "name": "山东航空", "number": "400-60-96777", "description": "山东航空客服" },
+        { "name": "春秋航空", "number": "95524", "description": "春秋航空客服" },
+        { "name": "吉祥航空", "number": "95520", "description": "吉祥航空客服" },
+        { "name": "携程旅行", "number": "95010", "description": "携程客服热线" },
+        { "name": "同程旅行", "number": "95711", "description": "同程客服热线" },
+        { "name": "去哪儿网", "number": "95117", "description": "去哪儿客服热线" },
+        { "name": "飞猪旅行", "number": "9510208", "description": "飞猪客服热线" },
+        { "name": "滴滴出行", "number": "400-000-0999", "description": "滴滴出行客服" },
+        { "name": "神州专车", "number": "1010-1111", "description": "神州专车客服" }
+      ]
+    },
+    {
+      "id": "internet",
+      "name": "互联网服务",
+      "icon": "globe",
+      "phones": [
+        { "name": "淘宝/天猫", "number": "9510211", "description": "淘宝天猫客服热线" },
+        { "name": "京东商城", "number": "950618", "description": "京东商城客服热线" },
+        { "name": "拼多多", "number": "400-882-2628", "description": "拼多多客服热线" },
+        { "name": "美团", "number": "10107888", "description": "美团客服热线" },
+        { "name": "饿了么", "number": "10105757", "description": "饿了么客服热线" },
+        { "name": "抖音", "number": "400-992-2556", "description": "抖音客服热线" },
+        { "name": "快手", "number": "400-101-5555", "description": "快手客服热线" },
+        { "name": "微信支付", "number": "95017", "description": "微信支付客服" },
+        { "name": "支付宝", "number": "95188", "description": "支付宝客服热线" },
+        { "name": "百度", "number": "400-921-3900", "description": "百度客服热线" },
+        { "name": "小米", "number": "400-100-5678", "description": "小米客服热线" },
+        { "name": "华为", "number": "400-830-8300", "description": "华为客服热线" },
+        { "name": "苹果", "number": "400-666-8800", "description": "苹果技术支持" },
+        { "name": "OPPO", "number": "400-166-6888", "description": "OPPO客服热线" },
+        { "name": "vivo", "number": "400-678-9688", "description": "vivo客服热线" }
+      ]
+    },
+    {
+      "id": "utility",
+      "name": "水电燃气",
+      "icon": "zap",
+      "phones": [
+        { "name": "国家电网", "number": "95598", "description": "国家电网客服热线" },
+        { "name": "南方电网", "number": "95598", "description": "南方电网客服热线" },
+        { "name": "自来水公司", "number": "12319", "description": "城市供水服务热线" },
+        { "name": "燃气公司", "number": "12319", "description": "城市燃气服务热线" },
+        { "name": "供热服务", "number": "12319", "description": "城市供热服务热线" }
+      ]
+    },
+    {
+      "id": "education",
+      "name": "教育考试",
+      "icon": "graduation-cap",
+      "phones": [
+        { "name": "学信网", "number": "010-67410388", "description": "学历证书查询服务" },
+        { "name": "研招网", "number": "010-82300175", "description": "研究生招生咨询" },
+        { "name": "高考咨询", "number": "各省教育考试院", "description": "高考相关咨询" },
+        { "name": "教育部热线", "number": "010-66092315", "description": "教育部举报电话" }
+      ]
+    },
+    {
+      "id": "media",
+      "name": "新闻媒体",
+      "icon": "newspaper",
+      "phones": [
+        { "name": "央视新闻热线", "number": "400-000-2288", "description": "央视新闻报料热线" },
+        { "name": "人民日报", "number": "010-65368383", "description": "人民日报新闻热线" },
+        { "name": "新华社", "number": "010-63071111", "description": "新华社新闻热线" },
+        { "name": "中央人民广播电台", "number": "400-800-0088", "description": "央广新闻热线" }
+      ]
+    },
+    {
+      "id": "other",
+      "name": "其他服务",
+      "icon": "more-horizontal",
+      "phones": [
+        { "name": "中国红十字会", "number": "010-64027266", "description": "红十字会人道服务" },
+        { "name": "心理援助热线", "number": "400-161-9995", "description": "全国心理援助热线" },
+        { "name": "反诈骗中心", "number": "96110", "description": "全国反诈预警劝阻" },
+        { "name": "网络不良信息举报", "number": "12377", "description": "互联网违法信息举报" },
+        { "name": "扫黄打非举报", "number": "12390", "description": "扫黄打非举报电话" },
+        { "name": "海外领事保护", "number": "12308", "description": "外交部全球领事保护" },
+        { "name": "海上遇险求救", "number": "12395", "description": "海上搜救中心" }
+      ]
+    }
+  ]
+}

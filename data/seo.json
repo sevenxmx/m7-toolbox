@@ -1,0 +1,47 @@
+{
+  "site": {
+    "title": "M7助手 - 免费在线工具箱",
+    "description": "M7助手提供PDF工具、图片处理、视频解析等多种免费在线工具，让工作更高效，让创意更简单。",
+    "keywords": "在线工具,PDF工具,图片压缩,视频解析,二维码生成,免费工具",
+    "author": "SEVEN.X",
+    "favicon": "/favicon.ico"
+  },
+  "pages": {
+    "home": {
+      "title": "M7助手 - 免费在线工具箱",
+      "description": "M7助手提供PDF工具、图片处理、视频解析等多种免费在线工具，让工作更高效，让创意更简单。",
+      "keywords": "在线工具,PDF工具,图片压缩,视频解析,二维码生成,免费工具"
+    },
+    "tools": {
+      "title": "工具列表 - M7助手",
+      "description": "浏览所有在线工具，包括PDF工具、图片处理、视频解析等。",
+      "keywords": "工具列表,在线工具,免费工具"
+    },
+    "inspiration": {
+      "title": "灵感库 - M7助手",
+      "description": "发现设计灵感，浏览精选创意作品。",
+      "keywords": "设计灵感,创意作品,设计参考"
+    },
+    "articles": {
+      "title": "动态 - M7助手",
+      "description": "了解最新动态和文章资讯。",
+      "keywords": "动态,文章,资讯"
+    },
+    "customerService": {
+      "title": "智能客服 - M7助手",
+      "description": "AI智能客服，随时在线解答您的问题。",
+      "keywords": "智能客服,在线客服,AI客服"
+    },
+    "about": {
+      "title": "关于我们 - M7助手",
+      "description": "了解M7助手，让工作更高效，让创意更简单。",
+      "keywords": "关于我们,M7助手"
+    }
+  },
+  "openGraph": {
+    "type": "website",
+    "siteName": "M7助手",
+    "locale": "zh_CN",
+    "image": "/og-image.png"
+  }
+}

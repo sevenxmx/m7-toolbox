@@ -1,0 +1,12 @@
+{
+  "siteName": "工作帮",
+  "logo": {
+    "type": "image",
+    "text": "Me七妙妙屋",
+    "image": "https://coze-coding-project.tos.coze.site/coze_storage_7620008487728414747/logo/1792032473593_6dd5a30e.png?sign=1794624474-c3a1ed5fd3-0-5241aeff28207c951cbd8b423344d7b8896d7922fa356793c5bf858b221d98e7",
+    "iconBackground": "from-purple-500 to-pink-500"
+  },
+  "footer": {
+    "slogan": "让工作更高效，让创意更简单"
+  }
+}

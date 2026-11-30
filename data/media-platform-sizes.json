@@ -1,0 +1,409 @@
+{
+  "lastUpdate": "2025-01",
+  "platforms": {
+    "domestic": [
+      {
+        "id": "wechat-official",
+        "name": "微信公众号",
+        "logo": "💬",
+        "color": "#07C160",
+        "sizes": [
+          { "type": "avatar", "name": "公众号头像", "width": 300, "height": 300, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "圆形展示，建议上传正方形图片" },
+          { "type": "cover", "name": "图文封面(大图)", "width": 900, "height": 383, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "首条图文封面，2.35:1比例" },
+          { "type": "cover-square", "name": "图文封面(方形)", "width": 500, "height": 500, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "多条图文封面，1:1比例" },
+          { "type": "cover-vertical", "name": "图文封面(竖版)", "width": 900, "height": 1200, "format": "JPG/PNG", "sizeLimit": "10MB", "note": "长图文封面推荐尺寸" },
+          { "type": "content", "name": "文章配图", "width": 1080, "height": "自适应", "format": "JPG/PNG/GIF", "sizeLimit": "5MB", "note": "建议宽度1080px" },
+          { "type": "thumbnail", "name": "小程序封面", "width": 500, "height": 400, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "分享卡片封面图" }
+        ]
+      },
+      {
+        "id": "wechat-channel",
+        "name": "微信视频号",
+        "logo": "🎬",
+        "color": "#FA5151",
+        "sizes": [
+          { "type": "avatar", "name": "视频号头像", "width": 300, "height": 300, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "圆形展示，建议上传正方形图片" },
+          { "type": "cover-horizontal", "name": "视频封面(横版)", "width": 1080, "height": 608, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "横版视频封面，16:9比例" },
+          { "type": "cover-vertical", "name": "视频封面(竖版)", "width": 1080, "height": 1920, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "竖版视频封面，9:16比例" },
+          { "type": "cover", "name": "视频封面(方形)", "width": 1080, "height": 1080, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "方形视频封面，1:1比例" },
+          { "type": "content", "name": "图片动态", "width": 1080, "height": 1080, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "图片动态推荐尺寸" },
+          { "type": "background", "name": "主页背景图", "width": 1080, "height": 540, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "主页顶部背景图" }
+        ]
+      },
+      {
+        "id": "douyin",
+        "name": "抖音",
+        "logo": "🎵",
+        "color": "#000000",
+        "sizes": [
+          { "type": "avatar", "name": "抖音头像", "width": 400, "height": 400, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "圆形展示，建议上传正方形图片" },
+          { "type": "background", "name": "主页背景图", "width": 1125, "height": 633, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "个人主页顶部背景" },
+          { "type": "cover-vertical", "name": "视频封面(竖版)", "width": 1080, "height": 1920, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "竖版视频封面，9:16比例" },
+          { "type": "cover-horizontal", "name": "视频封面(横版)", "width": 1920, "height": 1080, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "横版视频封面，16:9比例" },
+          { "type": "cover-square", "name": "图文封面(方形)", "width": 1080, "height": 1080, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "图文模式封面，1:1比例" },
+          { "type": "cover", "name": "图文封面(竖版)", "width": 1080, "height": 1440, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "图文模式封面，3:4比例" }
+        ]
+      },
+      {
+        "id": "xiaohongshu",
+        "name": "小红书",
+        "logo": "📕",
+        "color": "#FF2442",
+        "sizes": [
+          { "type": "avatar", "name": "小红书头像", "width": 300, "height": 300, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "圆形展示，建议上传正方形图片" },
+          { "type": "background", "name": "个人背景图", "width": 1920, "height": 640, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "个人主页背景图" },
+          { "type": "cover-vertical", "name": "图文封面(竖版)", "width": 1242, "height": 1660, "format": "JPG/PNG", "sizeLimit": "20MB", "note": "推荐尺寸，3:4比例，最多18张" },
+          { "type": "cover-square", "name": "图文封面(方形)", "width": 1080, "height": 1080, "format": "JPG/PNG", "sizeLimit": "20MB", "note": "1:1比例封面" },
+          { "type": "cover-horizontal", "name": "图文封面(横版)", "width": 1920, "height": 1080, "format": "JPG/PNG", "sizeLimit": "20MB", "note": "横版封面，16:9比例" },
+          { "type": "cover-video", "name": "视频封面", "width": 1080, "height": 1440, "format": "JPG/PNG", "sizeLimit": "20MB", "note": "视频封面，3:4比例" }
+        ]
+      },
+      {
+        "id": "weibo",
+        "name": "微博",
+        "logo": "📱",
+        "color": "#E6162D",
+        "sizes": [
+          { "type": "avatar", "name": "微博头像", "width": 200, "height": 200, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "圆形展示，建议上传正方形图片" },
+          { "type": "background", "name": "个人背景图", "width": 1920, "height": 1080, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "个人主页背景图" },
+          { "type": "cover", "name": "头条文章封面", "width": 690, "height": 380, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "头条文章封面图" },
+          { "type": "cover-square", "name": "图文配图(方形)", "width": 1080, "height": 1080, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "微博配图，1:1比例" },
+          { "type": "cover-horizontal", "name": "图文配图(横版)", "width": 1200, "height": 800, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "微博配图，3:2比例" },
+          { "type": "cover-vertical", "name": "图文配图(竖版)", "width": 1080, "height": 1440, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "微博配图，3:4比例" }
+        ]
+      },
+      {
+        "id": "bilibili",
+        "name": "B站",
+        "logo": "📺",
+        "color": "#00A1D6",
+        "sizes": [
+          { "type": "avatar", "name": "UP主头像", "width": 256, "height": 256, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "圆形展示，建议上传正方形图片" },
+          { "type": "background", "name": "主页背景图", "width": 2560, "height": 1440, "format": "JPG/PNG", "sizeLimit": "10MB", "note": "个人空间背景图" },
+          { "type": "cover-horizontal", "name": "视频封面(横版)", "width": 1920, "height": 1080, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "视频封面，16:9比例" },
+          { "type": "cover-vertical", "name": "视频封面(竖版)", "width": 1080, "height": 1920, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "Story模式封面，9:16比例" },
+          { "type": "cover", "name": "专栏封面", "width": 1170, "height": 504, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "专栏文章封面" },
+          { "type": "content", "name": "动态配图", "width": 1080, "height": 1080, "format": "JPG/PNG/GIF", "sizeLimit": "5MB", "note": "动态配图，支持多图" }
+        ]
+      },
+      {
+        "id": "kuaishou",
+        "name": "快手",
+        "logo": "🎥",
+        "color": "#FF4906",
+        "sizes": [
+          { "type": "avatar", "name": "快手头像", "width": 400, "height": 400, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "圆形展示，建议上传正方形图片" },
+          { "type": "background", "name": "主页背景图", "width": 1080, "height": 540, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "个人主页背景图" },
+          { "type": "cover-vertical", "name": "视频封面(竖版)", "width": 1080, "height": 1920, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "竖版视频封面，9:16比例" },
+          { "type": "cover-horizontal", "name": "视频封面(横版)", "width": 1920, "height": 1080, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "横版视频封面，16:9比例" },
+          { "type": "cover-square", "name": "图文封面", "width": 1080, "height": 1080, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "图文作品封面，1:1比例" }
+        ]
+      },
+      {
+        "id": "zhihu",
+        "name": "知乎",
+        "logo": "🔷",
+        "color": "#0084FF",
+        "sizes": [
+          { "type": "avatar", "name": "知乎头像", "width": 200, "height": 200, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "圆形展示，建议上传正方形图片" },
+          { "type": "background", "name": "个人背景图", "width": 1200, "height": 240, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "个人主页背景图" },
+          { "type": "cover", "name": "文章封面", "width": 1200, "height": 675, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "文章封面图，16:9比例" },
+          { "type": "cover-square", "name": "想法配图", "width": 1080, "height": 1080, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "想法配图，1:1比例" },
+          { "type": "content", "name": "回答配图", "width": 1136, "height": "自适应", "format": "JPG/PNG", "sizeLimit": "5MB", "note": "回答配图建议宽度" }
+        ]
+      },
+      {
+        "id": "toutiao",
+        "name": "今日头条",
+        "logo": "📰",
+        "color": "#F85959",
+        "sizes": [
+          { "type": "avatar", "name": "头条头像", "width": 200, "height": 200, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "圆形展示，建议上传正方形图片" },
+          { "type": "background", "name": "个人背景图", "width": 1080, "height": 400, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "个人主页背景图" },
+          { "type": "cover", "name": "文章封面(大图)", "width": 690, "height": 460, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "文章封面，3:2比例" },
+          { "type": "cover-square", "name": "文章封面(方形)", "width": 690, "height": 690, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "文章封面，1:1比例" },
+          { "type": "cover-horizontal", "name": "文章封面(横版)", "width": 1280, "height": 720, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "视频封面，16:9比例" },
+          { "type": "cover-vertical", "name": "视频封面(竖版)", "width": 1080, "height": 1920, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "竖版视频封面，9:16比例" }
+        ]
+      }
+    ],
+    "international": [
+      {
+        "id": "instagram",
+        "name": "Instagram",
+        "logo": "📷",
+        "color": "#E4405F",
+        "sizes": [
+          { "type": "avatar", "name": "Profile Photo", "width": 320, "height": 320, "format": "JPG/PNG", "sizeLimit": "50MB", "note": "圆形展示，建议320x320px以上" },
+          { "type": "cover-square", "name": "Square Post", "width": 1080, "height": 1080, "format": "JPG/PNG", "sizeLimit": "30MB", "note": "方形帖子，1:1比例" },
+          { "type": "cover-vertical", "name": "Portrait Post", "width": 1080, "height": 1350, "format": "JPG/PNG", "sizeLimit": "30MB", "note": "竖版帖子，4:5比例" },
+          { "type": "cover-horizontal", "name": "Landscape Post", "width": 1080, "height": 566, "format": "JPG/PNG", "sizeLimit": "30MB", "note": "横版帖子，1.91:1比例" },
+          { "type": "cover-vertical", "name": "Reels Cover", "width": 1080, "height": 1920, "format": "JPG/PNG", "sizeLimit": "30MB", "note": "Reels封面，9:16比例" },
+          { "type": "content", "name": "Story", "width": 1080, "height": 1920, "format": "JPG/PNG", "sizeLimit": "30MB", "note": "Story快拍，9:16比例" }
+        ]
+      },
+      {
+        "id": "facebook",
+        "name": "Facebook",
+        "logo": "👤",
+        "color": "#1877F2",
+        "sizes": [
+          { "type": "avatar", "name": "Profile Picture", "width": 170, "height": 170, "format": "JPG/PNG", "sizeLimit": "4MB", "note": "圆形展示，建议170x170px以上" },
+          { "type": "background", "name": "Cover Photo", "width": 820, "height": 312, "format": "JPG/PNG", "sizeLimit": "4MB", "note": "个人主页封面" },
+          { "type": "cover-square", "name": "Square Post", "width": 1200, "height": 1200, "format": "JPG/PNG", "sizeLimit": "4MB", "note": "方形帖子，1:1比例" },
+          { "type": "cover-horizontal", "name": "Landscape Post", "width": 1200, "height": 630, "format": "JPG/PNG", "sizeLimit": "4MB", "note": "横版帖子，1.91:1比例" },
+          { "type": "cover-horizontal", "name": "Video Cover", "width": 1280, "height": 720, "format": "JPG/PNG", "sizeLimit": "10MB", "note": "视频封面，16:9比例" },
+          { "type": "background", "name": "Page Cover", "width": 1640, "height": 856, "format": "JPG/PNG", "sizeLimit": "4MB", "note": "粉丝页封面" }
+        ]
+      },
+      {
+        "id": "twitter",
+        "name": "X (Twitter)",
+        "logo": "🐦",
+        "color": "#000000",
+        "sizes": [
+          { "type": "avatar", "name": "Profile Photo", "width": 400, "height": 400, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "圆形展示，建议400x400px" },
+          { "type": "background", "name": "Header Photo", "width": 1500, "height": 500, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "个人主页横幅" },
+          { "type": "cover-horizontal", "name": "Post Image", "width": 1200, "height": 675, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "推文配图，16:9比例" },
+          { "type": "cover-square", "name": "Square Post", "width": 1200, "height": 1200, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "方形推文配图，1:1比例" },
+          { "type": "cover-vertical", "name": "Vertical Post", "width": 1080, "height": 1350, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "竖版推文配图，4:5比例" }
+        ]
+      },
+      {
+        "id": "youtube",
+        "name": "YouTube",
+        "logo": "▶️",
+        "color": "#FF0000",
+        "sizes": [
+          { "type": "avatar", "name": "Channel Icon", "width": 800, "height": 800, "format": "JPG/PNG", "sizeLimit": "4MB", "note": "频道图标，圆形展示" },
+          { "type": "background", "name": "Channel Art", "width": 2560, "height": 1440, "format": "JPG/PNG", "sizeLimit": "6MB", "note": "频道横幅，安全区域1546x423" },
+          { "type": "cover-horizontal", "name": "Video Thumbnail", "width": 1280, "height": 720, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "视频缩略图，16:9比例" },
+          { "type": "cover-vertical", "name": "Shorts Thumbnail", "width": 1080, "height": 1920, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "Shorts封面，9:16比例" },
+          { "type": "cover-horizontal", "name": "Community Post", "width": 1280, "height": 720, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "社区帖子图片，16:9比例" }
+        ]
+      },
+      {
+        "id": "tiktok",
+        "name": "TikTok",
+        "logo": "🎵",
+        "color": "#000000",
+        "sizes": [
+          { "type": "avatar", "name": "Profile Photo", "width": 200, "height": 200, "format": "JPG/PNG", "sizeLimit": "10MB", "note": "圆形展示，建议200x200px以上" },
+          { "type": "background", "name": "Profile Banner", "width": 2000, "height": 400, "format": "JPG/PNG", "sizeLimit": "10MB", "note": "个人主页横幅" },
+          { "type": "cover-vertical", "name": "Video Cover", "width": 1080, "height": 1920, "format": "JPG/PNG", "sizeLimit": "10MB", "note": "视频封面，9:16比例" },
+          { "type": "cover-vertical", "name": "Story Cover", "width": 1080, "height": 1920, "format": "JPG/PNG", "sizeLimit": "10MB", "note": "Story封面，9:16比例" }
+        ]
+      },
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "logo": "💼",
+        "color": "#0A66C2",
+        "sizes": [
+          { "type": "avatar", "name": "Profile Photo", "width": 400, "height": 400, "format": "JPG/PNG", "sizeLimit": "8MB", "note": "圆形展示，建议400x400px" },
+          { "type": "background", "name": "Cover Photo", "width": 1584, "height": 396, "format": "JPG/PNG", "sizeLimit": "8MB", "note": "个人主页背景图" },
+          { "type": "cover-horizontal", "name": "Post Image", "width": 1200, "height": 628, "format": "JPG/PNG", "sizeLimit": "8MB", "note": "帖子配图，1.91:1比例" },
+          { "type": "cover-horizontal", "name": "Article Cover", "width": 1200, "height": 628, "format": "JPG/PNG", "sizeLimit": "8MB", "note": "文章封面，1.91:1比例" },
+          { "type": "background", "name": "Company Cover", "width": 1526, "height": 768, "format": "JPG/PNG", "sizeLimit": "8MB", "note": "公司主页封面" },
+          { "type": "avatar", "name": "Company Logo", "width": 300, "height": 300, "format": "JPG/PNG", "sizeLimit": "4MB", "note": "公司Logo，方形展示" }
+        ]
+      },
+      {
+        "id": "pinterest",
+        "name": "Pinterest",
+        "logo": "📌",
+        "color": "#E60023",
+        "sizes": [
+          { "type": "avatar", "name": "Profile Photo", "width": 165, "height": 165, "format": "JPG/PNG", "sizeLimit": "10MB", "note": "圆形展示，建议165x165px以上" },
+          { "type": "background", "name": "Cover Image", "width": 800, "height": 450, "format": "JPG/PNG", "sizeLimit": "10MB", "note": "主页背景图" },
+          { "type": "cover-vertical", "name": "Pin Image", "width": 1000, "height": 1500, "format": "JPG/PNG", "sizeLimit": "32MB", "note": "Pin图，2:3比例，推荐尺寸" },
+          { "type": "cover-square", "name": "Square Pin", "width": 1000, "height": 1000, "format": "JPG/PNG", "sizeLimit": "32MB", "note": "方形Pin图，1:1比例" },
+          { "type": "cover-vertical", "name": "Long Pin", "width": 1000, "height": 2000, "format": "JPG/PNG", "sizeLimit": "32MB", "note": "长图Pin，1:2比例" }
+        ]
+      },
+      {
+        "id": "threads",
+        "name": "Threads",
+        "logo": "🧵",
+        "color": "#000000",
+        "sizes": [
+          { "type": "avatar", "name": "Profile Photo", "width": 320, "height": 320, "format": "JPG/PNG", "sizeLimit": "10MB", "note": "圆形展示，建议320x320px" },
+          { "type": "cover-horizontal", "name": "Post Image", "width": 1080, "height": 1080, "format": "JPG/PNG", "sizeLimit": "10MB", "note": "帖子图片，1:1比例" },
+          { "type": "cover-vertical", "name": "Portrait Post", "width": 1080, "height": 1350, "format": "JPG/PNG", "sizeLimit": "10MB", "note": "竖版帖子，4:5比例" }
+        ]
+      }
+    ],
+    "ecommerce": [
+      {
+        "id": "taobao",
+        "name": "淘宝",
+        "logo": "🛒",
+        "color": "#FF4400",
+        "sizes": [
+          { "type": "cover-square", "name": "商品主图", "width": 800, "height": 800, "format": "JPG/PNG", "sizeLimit": "3MB", "note": "正方形主图，1:1比例，最少5张" },
+          { "type": "cover-square", "name": "商品主图(高清)", "width": 1500, "height": 1500, "format": "JPG/PNG", "sizeLimit": "3MB", "note": "高清主图，支持放大查看" },
+          { "type": "content", "name": "详情页宽度", "width": 750, "height": "自适应", "format": "JPG/PNG", "sizeLimit": "单张≤3MB", "note": "详情页图片宽度建议750px" },
+          { "type": "cover-square", "name": "店铺店标", "width": 100, "height": 100, "format": "JPG/PNG/GIF", "sizeLimit": "80KB", "note": "店铺Logo，支持动态GIF" },
+          { "type": "background", "name": "店铺招牌", "width": 950, "height": 150, "format": "JPG/PNG", "sizeLimit": "200KB", "note": "店铺顶部招牌图" },
+          { "type": "cover-square", "name": "商品分类图", "width": 200, "height": 200, "format": "JPG/PNG", "sizeLimit": "100KB", "note": "商品分类展示图" },
+          { "type": "cover-horizontal", "name": "主图视频封面", "width": 800, "height": 450, "format": "JPG/PNG", "sizeLimit": "3MB", "note": "主图视频封面，16:9比例" }
+        ]
+      },
+      {
+        "id": "tmall",
+        "name": "天猫",
+        "logo": "🐱",
+        "color": "#FF0036",
+        "sizes": [
+          { "type": "cover-square", "name": "商品主图", "width": 800, "height": 800, "format": "JPG/PNG", "sizeLimit": "3MB", "note": "正方形主图，1:1比例" },
+          { "type": "cover-square", "name": "商品主图(高清)", "width": 1500, "height": 1500, "format": "JPG/PNG", "sizeLimit": "3MB", "note": "高清主图，支持放大" },
+          { "type": "content", "name": "详情页宽度", "width": 790, "height": "自适应", "format": "JPG/PNG", "sizeLimit": "单张≤3MB", "note": "详情页图片宽度" },
+          { "type": "background", "name": "店铺招牌", "width": 990, "height": 150, "format": "JPG/PNG", "sizeLimit": "200KB", "note": "旗舰店招牌" },
+          { "type": "cover-square", "name": "品牌Logo", "width": 240, "height": 240, "format": "JPG/PNG", "sizeLimit": "500KB", "note": "品牌授权店Logo" },
+          { "type": "cover-horizontal", "name": "首页Banner", "width": 990, "height": 400, "format": "JPG/PNG", "sizeLimit": "500KB", "note": "店铺首页轮播图" }
+        ]
+      },
+      {
+        "id": "jd",
+        "name": "京东",
+        "logo": "📦",
+        "color": "#E1251B",
+        "sizes": [
+          { "type": "cover-square", "name": "商品主图", "width": 800, "height": 800, "format": "JPG/PNG", "sizeLimit": "1MB", "note": "正方形主图，1:1比例" },
+          { "type": "cover-square", "name": "商品主图(高清)", "width": 1280, "height": 1280, "format": "JPG/PNG", "sizeLimit": "1MB", "note": "高清主图，支持放大" },
+          { "type": "content", "name": "详情页宽度", "width": 750, "height": "自适应", "format": "JPG/PNG", "sizeLimit": "单张≤1MB", "note": "详情页图片宽度" },
+          { "type": "cover-square", "name": "店铺Logo", "width": 180, "height": 180, "format": "JPG/PNG", "sizeLimit": "200KB", "note": "店铺Logo" },
+          { "type": "background", "name": "店铺招牌", "width": 980, "height": 150, "format": "JPG/PNG", "sizeLimit": "200KB", "note": "店铺顶部招牌" },
+          { "type": "cover-horizontal", "name": "首页Banner", "width": 980, "height": 350, "format": "JPG/PNG", "sizeLimit": "500KB", "note": "店铺首页轮播图" },
+          { "type": "cover-horizontal", "name": "活动Banner", "width": 1920, "height": 500, "format": "JPG/PNG", "sizeLimit": "500KB", "note": "活动页面Banner" }
+        ]
+      },
+      {
+        "id": "pinduoduo",
+        "name": "拼多多",
+        "logo": "🍊",
+        "color": "#F43530",
+        "sizes": [
+          { "type": "cover-square", "name": "商品主图", "width": 750, "height": 750, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "正方形主图，1:1比例" },
+          { "type": "content", "name": "详情页宽度", "width": 750, "height": "自适应", "format": "JPG/PNG", "sizeLimit": "单张≤2MB", "note": "详情页图片宽度" },
+          { "type": "cover-square", "name": "商品轮播图", "width": 750, "height": 750, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "商品详情轮播图" },
+          { "type": "background", "name": "店铺招牌", "width": 750, "height": 350, "format": "JPG/PNG", "sizeLimit": "500KB", "note": "店铺招牌图" },
+          { "type": "cover-square", "name": "分类图标", "width": 200, "height": 200, "format": "JPG/PNG", "sizeLimit": "200KB", "note": "商品分类图标" }
+        ]
+      },
+      {
+        "id": "douyin-shop",
+        "name": "抖音电商",
+        "logo": "🛍️",
+        "color": "#000000",
+        "sizes": [
+          { "type": "cover-square", "name": "商品主图", "width": 800, "height": 800, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "正方形主图，1:1比例，最多9张" },
+          { "type": "cover-square", "name": "商品主图(高清)", "width": 1500, "height": 1500, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "高清主图，支持放大" },
+          { "type": "content", "name": "详情页宽度", "width": 750, "height": "自适应", "format": "JPG/PNG", "sizeLimit": "单张≤5MB", "note": "详情页图片宽度" },
+          { "type": "cover-vertical", "name": "短视频封面", "width": 1080, "height": 1920, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "带货视频封面，9:16比例" },
+          { "type": "cover-horizontal", "name": "直播间封面", "width": 1080, "height": 608, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "直播间封面图，16:9比例" },
+          { "type": "cover-square", "name": "店铺头像", "width": 200, "height": 200, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "店铺头像" }
+        ]
+      },
+      {
+        "id": "kuaishou-shop",
+        "name": "快手电商",
+        "logo": "🏪",
+        "color": "#FF4906",
+        "sizes": [
+          { "type": "cover-square", "name": "商品主图", "width": 800, "height": 800, "format": "JPG/PNG", "sizeLimit": "3MB", "note": "正方形主图，1:1比例" },
+          { "type": "content", "name": "详情页宽度", "width": 750, "height": "自适应", "format": "JPG/PNG", "sizeLimit": "单张≤3MB", "note": "详情页图片宽度" },
+          { "type": "cover-vertical", "name": "短视频封面", "width": 1080, "height": 1920, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "带货视频封面，9:16比例" },
+          { "type": "cover-square", "name": "店铺头像", "width": 200, "height": 200, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "店铺头像" }
+        ]
+      },
+      {
+        "id": "xiaohongshu-shop",
+        "name": "小红书电商",
+        "logo": "🛒",
+        "color": "#FF2442",
+        "sizes": [
+          { "type": "cover-square", "name": "商品主图", "width": 800, "height": 800, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "正方形主图，1:1比例" },
+          { "type": "cover-vertical", "name": "商品笔记封面", "width": 1242, "height": 1660, "format": "JPG/PNG", "sizeLimit": "20MB", "note": "笔记封面，3:4比例" },
+          { "type": "content", "name": "详情页宽度", "width": 750, "height": "自适应", "format": "JPG/PNG", "sizeLimit": "单张≤5MB", "note": "详情页图片宽度" },
+          { "type": "cover-square", "name": "店铺头像", "width": 200, "height": 200, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "店铺头像" }
+        ]
+      },
+      {
+        "id": "amazon",
+        "name": "亚马逊 Amazon",
+        "logo": "📦",
+        "color": "#FF9900",
+        "sizes": [
+          { "type": "cover-square", "name": "Main Image", "width": 2000, "height": 2000, "format": "JPG/PNG/TIFF", "sizeLimit": "无限制", "note": "主图，纯白背景，1000px以上可放大" },
+          { "type": "cover-square", "name": "Swatch Image", "width": 500, "height": 500, "format": "JPG/PNG/TIFF", "sizeLimit": "无限制", "note": "变体缩略图" },
+          { "type": "background", "name": "A+ Content Banner", "width": 1464, "height": 600, "format": "JPG/PNG", "sizeLimit": "100KB", "note": "A+页面横幅图" },
+          { "type": "content", "name": "A+ Content Image", "width": 970, "height": 600, "format": "JPG/PNG", "sizeLimit": "100KB", "note": "A+页面内容图" },
+          { "type": "cover-square", "name": "Brand Logo", "width": 500, "height": 500, "format": "JPG/PNG", "sizeLimit": "50KB", "note": "品牌Logo" },
+          { "type": "cover-horizontal", "name": "Store Banner", "width": 3000, "height": 600, "format": "JPG/PNG", "sizeLimit": "500KB", "note": "品牌旗舰店横幅" }
+        ]
+      },
+      {
+        "id": "ebay",
+        "name": "eBay",
+        "logo": "🏷️",
+        "color": "#E53238",
+        "sizes": [
+          { "type": "cover-square", "name": "Main Image", "width": 1600, "height": 1600, "format": "JPG/PNG", "sizeLimit": "12MB", "note": "主图，纯白背景，建议1600px以上" },
+          { "type": "cover-square", "name": "Gallery Image", "width": 500, "height": 500, "format": "JPG/PNG", "sizeLimit": "12MB", "note": "缩略图，自动从主图生成" },
+          { "type": "background", "name": "Store Logo", "width": 300, "height": 100, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "店铺Logo" },
+          { "type": "background", "name": "Store Banner", "width": 1200, "height": 300, "format": "JPG/PNG", "sizeLimit": "4MB", "note": "店铺横幅" }
+        ]
+      },
+      {
+        "id": "shopify",
+        "name": "Shopify",
+        "logo": "🏪",
+        "color": "#96BF48",
+        "sizes": [
+          { "type": "cover-square", "name": "Product Image", "width": 2048, "height": 2048, "format": "JPG/PNG", "sizeLimit": "无限制", "note": "商品主图，建议2048px以上" },
+          { "type": "background", "name": "Hero Banner", "width": 1920, "height": 800, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "首页主横幅" },
+          { "type": "background", "name": "Collection Image", "width": 1920, "height": 600, "format": "JPG/PNG", "sizeLimit": "3MB", "note": "商品集合封面" },
+          { "type": "cover-square", "name": "Logo", "width": 500, "height": 500, "format": "JPG/PNG/SVG", "sizeLimit": "500KB", "note": "店铺Logo" },
+          { "type": "background", "name": "Favicon", "width": 32, "height": 32, "format": "ICO/PNG", "sizeLimit": "50KB", "note": "网站图标" }
+        ]
+      },
+      {
+        "id": "aliexpress",
+        "name": "速卖通 AliExpress",
+        "logo": "🌐",
+        "color": "#FF4726",
+        "sizes": [
+          { "type": "cover-square", "name": "商品主图", "width": 1000, "height": 1000, "format": "JPG/PNG", "sizeLimit": "5MB", "note": "主图，纯白背景，最多6张" },
+          { "type": "content", "name": "详情页宽度", "width": 790, "height": "自适应", "format": "JPG/PNG", "sizeLimit": "单张≤5MB", "note": "详情页图片宽度" },
+          { "type": "cover-square", "name": "店铺Logo", "width": 200, "height": 200, "format": "JPG/PNG", "sizeLimit": "500KB", "note": "店铺Logo" },
+          { "type": "background", "name": "店铺招牌", "width": 990, "height": 150, "format": "JPG/PNG", "sizeLimit": "200KB", "note": "店铺招牌图" }
+        ]
+      },
+      {
+        "id": "shopee",
+        "name": "Shopee",
+        "logo": "🛍️",
+        "color": "#EE4D2D",
+        "sizes": [
+          { "type": "cover-square", "name": "商品主图", "width": 1024, "height": 1024, "format": "JPG/PNG", "sizeLimit": "2MB", "note": "主图，纯白背景，最多9张" },
+          { "type": "content", "name": "详情页宽度", "width": 1024, "height": "自适应", "format": "JPG/PNG", "sizeLimit": "单张≤2MB", "note": "详情页图片宽度" },
+          { "type": "cover-square", "name": "店铺头像", "width": 200, "height": 200, "format": "JPG/PNG", "sizeLimit": "500KB", "note": "店铺头像" },
+          { "type": "background", "name": "店铺封面", "width": 1200, "height": 300, "format": "JPG/PNG", "sizeLimit": "1MB", "note": "店铺封面图" }
+        ]
+      },
+      {
+        "id": "lazada",
+        "name": "Lazada",
+        "logo": "🛒",
+        "color": "#0F146D",
+        "sizes": [
+          { "type": "cover-square", "name": "商品主图", "width": 1000, "height": 1000, "format": "JPG/PNG", "sizeLimit": "3MB", "note": "主图，纯白背景，最多8张" },
+          { "type": "content", "name": "详情页宽度", "width": 750, "height": "自适应", "format": "JPG/PNG", "sizeLimit": "单张≤3MB", "note": "详情页图片宽度" },
+          { "type": "cover-square", "name": "店铺Logo", "width": 200, "height": 200, "format": "JPG/PNG", "sizeLimit": "500KB", "note": "店铺Logo" },
+          { "type": "background", "name": "店铺招牌", "width": 1920, "height": 400, "format": "JPG/PNG", "sizeLimit": "1MB", "note": "店铺招牌图" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "banner-1",
+    "title": "AI 工具免费用",
+    "subtitle": "图片处理 / PDF工具 / 标准查询，高效便捷的工作帮手",
+    "description": "工具齐 · 最常用 · 效率高",
+    "gradient": "from-purple-600 to-pink-600",
+    "image": "https://coze-coding-project.tos.coze.site/coze_storage_7620008487728414747/uploads/1792032525905_614356e6.png?sign=1794624526-f55b247949-0-226eafd6b86512de5b829a5c9bf5213b1b8307a20b88f5bbc101e8444446bac0",
+    "link": "",
+    "visible": true,
+    "order": 1
+  },
+  {
+    "id": "banner-2",
+    "title": "PDF 工具箱",
+    "subtitle": "图片转PDF、PDF转图片、合并拆分压缩",
+    "description": "一键处理，无需安装软件",
+    "gradient": "from-blue-600 to-cyan-600",
+    "image": "",
+    "link": "/tools/pdf-tools",
+    "visible": false,
+    "order": 2
+  },
+  {
+    "id": "banner-3",
+    "title": "设计规范查询",
+    "subtitle": "新媒体平台尺寸、广告设计尺寸",
+    "description": "设计师必备参考手册",
+    "gradient": "from-orange-600 to-amber-600",
+    "image": "",
+    "link": "",
+    "visible": false,
+    "order": 3
+  },
+  {
+    "id": "banner-4",
+    "title": "智能客服在线",
+    "subtitle": "AI 驱动，随时在线解答",
+    "description": "专业问题专业解答",
+    "gradient": "from-emerald-600 to-teal-600",
+    "image": "",
+    "link": "/customer-service",
+    "visible": false,
+    "order": 4
+  }
+]
