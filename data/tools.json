@@ -23,6 +23,18 @@
     "order": 2
   },
   {
+    "id": "image-crop",
+    "name": "图片裁切",
+    "description": "自由拖拽或按常用比例裁切图片，画质无损",
+    "icon": "Crop",
+    "color": "bg-indigo-500",
+    "category": "图像工具",
+    "href": "/tools/image-crop",
+    "visible": true,
+    "order": 1,
+    "badge": "NEW"
+  },
+  {
     "id": "slice-image",
     "name": "详情页切图",
     "description": "自由拖拽切割线，将长图切割成多个切片",

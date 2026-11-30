@@ -36,6 +36,7 @@ import {
   Grid3X3,
   Shield,
   Volume2,
+  Crop,
 } from 'lucide-react';
 
 // 工具类型定义
@@ -88,6 +89,7 @@ export const ICON_MAP: Record<string, LucideIcon> = {
   Grid3X3,
   Shield,
   Volume2,
+  Crop,
   Weather: Cloud,
 };
 
