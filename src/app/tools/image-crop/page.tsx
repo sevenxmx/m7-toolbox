@@ -545,20 +545,36 @@ export default function ImageCropPage() {
                         variant="ghost"
                         size="sm"
                         className="ml-auto h-7 shrink-0 gap-1 px-2 text-[11px]"
-                        onClick={() => fileInputRef.current?.click()}
+                        onClick={clearImage}
+                        title="清除图片，回到可拖拽上传的状态"
                       >
-                        <RefreshCw className="h-3 w-3" />
-                        换一张
+                        <X className="h-3 w-3" />
+                        清除图片
                       </Button>
                     </div>
 
-                    {/* 画布：滚动 + 缩放，四周留白保证手柄不被裁掉 */}
+                    {/* 画布：滚动 + 缩放，四周留白保证手柄不被裁掉；有图时也可直接拖入新图替换 */}
                     <div
                       ref={wrapRef}
-                      className="relative w-full overflow-auto rounded-lg bg-muted/30"
+                      className={`relative w-full overflow-auto rounded-lg bg-muted/30 transition-colors ${
+                        isDraggingFile ? 'ring-2 ring-primary ring-inset' : ''
+                      }`}
                       style={{ maxHeight: boxSize.h + 32 }}
                       onWheel={onWheel}
+                      onDrop={onDrop}
+                      onDragOver={(e) => {
+                        e.preventDefault();
+                        setIsDraggingFile(true);
+                      }}
+                      onDragLeave={() => setIsDraggingFile(false)}
                     >
+                      {isDraggingFile && (
+                        <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-primary/10">
+                          <div className="rounded-md bg-background/90 px-3 py-1.5 text-xs font-medium shadow">
+                            松开替换为新图片
+                          </div>
+                        </div>
+                      )}
                       <div
                         className="select-none touch-none p-2.5"
                         style={{ width: dispW + 20, height: dispH + 20 }}
