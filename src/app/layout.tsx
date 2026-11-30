@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Providers } from '@/components/providers';
+import { Toaster } from '@/components/ui/sonner';
 import './globals.css';
 import { promises as fs } from 'fs';
 import path from 'path';
@@ -115,6 +116,7 @@ export default async function RootLayout({
         <Providers>
           {children}
         </Providers>
+      <Toaster />
       </body>
     </html>
   );

@@ -93,9 +93,8 @@ export default function AdminSiteConfigPage() {
     try {
       const formData = new FormData();
       formData.append('file', file);
-      formData.append('folder', 'logo');
 
-      const response = await fetch('/api/admin/upload', {
+      const response = await fetch('/api/upload', {
         method: 'POST',
         body: formData,
       });

@@ -45,8 +45,4 @@ export async function ToolGridSSR() {
   return <ToolGrid mode="content" initialToolConfigs={tools} />;
 }
 
-export async function HomePageSSR() {
-  const tools = await getTools();
-  const banners = await getBanners();
-  return <HomePage initialToolConfigs={tools} initialBanners={banners} />;
-}
+// 注意：HomePageSSR 已废弃，请使用 src/app/page.tsx 中的默认导出

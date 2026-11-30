@@ -22,17 +22,17 @@ interface BannerConfig {
   order: number;
 }
 
-// 工具数据类型
+// 工具数据类型（与 ToolConfig 保持一致）
 interface ToolItem {
   id: string;
   name: string;
   description: string;
   icon: string;
-  path: string;
+  color: string;
   category: string;
+  href: string;
   visible: boolean;
   order: number;
-  [key: string]: unknown;
 }
 
 // 统计数据
