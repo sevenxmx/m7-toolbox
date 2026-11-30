@@ -103,3 +103,6 @@ Desktop.ini
 .preview
 .cozeproj/reduction
 .codegraph
+
+# Uploaded user files (runtime data, not source)
+public/uploads/
