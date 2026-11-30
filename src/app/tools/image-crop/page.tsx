@@ -739,9 +739,6 @@ export default function ImageCropPage() {
                         <Scan className="h-3.5 w-3.5" />
                         适应
                       </Button>
-                      <span className="ml-auto hidden text-[11px] text-muted-foreground sm:inline">
-                        Ctrl + 滚轮可放大细长图
-                      </span>
                     </div>
 
                     <p className="text-center text-[11px] leading-snug text-muted-foreground">
