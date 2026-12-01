@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import { AdminNav } from '@/components/admin-nav';
 import { toast } from 'sonner';
+import { uploadImage } from '@/lib/upload';
 
 // 可用渐变色列表
 const AVAILABLE_GRADIENTS = [
@@ -109,29 +110,17 @@ export default function AdminBannersPage() {
     }
   };
 
-  // 上传图片
+  // 上传图片（超时 60 秒 + 失败自动重传 1 次，见 @/lib/upload）
   const handleUpload = async (file: File) => {
     setUploading(true);
     try {
-      const formData = new FormData();
-      formData.append('file', file);
-
-      const response = await fetch('/api/upload', {
-        method: 'POST',
-        body: formData,
-      });
-
-      const result = await response.json();
-      if (result.success && result.data?.url) {
-        if (editingBanner) {
-          setEditingBanner({ ...editingBanner, image: result.data.url });
-        }
-        toast.success('上传成功');
-      } else {
-        toast.error(result.error || '上传失败');
+      const { url } = await uploadImage(file);
+      if (editingBanner) {
+        setEditingBanner({ ...editingBanner, image: url });
       }
-    } catch {
-      toast.error('上传失败');
+      toast.success('上传成功');
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : '上传失败');
     } finally {
       setUploading(false);
     }
