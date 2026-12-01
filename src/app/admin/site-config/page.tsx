@@ -9,6 +9,7 @@ import { Switch } from '@/components/ui/switch';
 import { Save, RotateCcw, Upload, Trash2, Image as ImageIcon } from 'lucide-react';
 import { AdminNav } from '@/components/admin-nav';
 import { toast } from 'sonner';
+import { uploadImage } from '@/lib/upload';
 
 interface SiteConfig {
   siteName: string;
@@ -84,37 +85,25 @@ export default function AdminSiteConfigPage() {
     }
   };
 
-  // 上传 Logo 图片
+  // 上传 Logo 图片（超时 60 秒 + 失败自动重传 1 次，见 @/lib/upload）
   const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file || !config) return;
 
     setUploading(true);
     try {
-      const formData = new FormData();
-      formData.append('file', file);
-
-      const response = await fetch('/api/upload', {
-        method: 'POST',
-        body: formData,
+      const { url } = await uploadImage(file);
+      setConfig({
+        ...config,
+        logo: {
+          ...config.logo,
+          type: 'image',
+          image: url,
+        },
       });
-
-      const result = await response.json();
-      if (result.success) {
-        setConfig({
-          ...config,
-          logo: {
-            ...config.logo,
-            type: 'image',
-            image: result.data.url,
-          },
-        });
-        toast.success('Logo 上传成功');
-      } else {
-        toast.error('上传失败');
-      }
-    } catch {
-      toast.error('上传失败');
+      toast.success('Logo 上传成功');
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : '上传失败');
     } finally {
       setUploading(false);
       e.target.value = '';
