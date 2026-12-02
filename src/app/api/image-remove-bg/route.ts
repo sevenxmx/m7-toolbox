@@ -4,16 +4,30 @@ import path from 'path';
 import sizeOf from 'image-size';
 
 // AI 抠图服务端接口（只跑在服务器上，浏览器摸不到密钥）
-// 密钥只从服务端环境变量 process.env.APIMART_API_KEY 读；
-// 绝不把密钥写进代码、日志和返回内容，也不要在任何地方记录密钥。
-// 调用 APIMart 走的是它家 /v1/images/generations + image_urls 的改图路子
-// （见 custom.apimart 的 helper）：提交拿 task_id，再轮询 /v1/tasks/{id} 取图。
+//
+// 【换供应商】只改服务器 .env.local 里的三个值，不用改代码，改完重启一次进程：
+//   IMAGE_API_BASE_URL  图片服务地址，默认 https://api.apimart.ai（APIMart）
+//   IMAGE_API_MODEL     模型名，默认 gpt-image-2
+//   IMAGE_API_KEY       密钥；没配就回退读 APIMART_API_KEY（现在的 key 不用动）
+// 密钥只从服务端环境变量读；绝不把密钥写进代码、日志和返回内容，
+// 也不要在任何地方记录密钥。
+//
+// 前提：新供应商要走 OpenAI 兼容的改图接口——
+//   提交 POST /v1/images/generations，body 带 model、prompt、image_urls（原图 base64），
+//   返回两种都认：① 直接出图（b64_json 或图片链接，同步）；② 返回 task_id，
+//   再轮询 GET /v1/tasks/{id} 取图（异步）。
+// 接口形状差太多的供应商换不了：比如提交地址不是 /v1/images/generations、
+// 不要 image_urls、任务状态不在 /v1/tasks/{id} 查，就得改代码。
 // 注意：APIMart 没有抠图专用模型，这里用 gpt-image-2 按场景提示词改图，
 // 透明底能不能出、结果是链接还是 base64，都要靠真机测试来验。
 
 const PROMPTS_PATH = path.join(process.cwd(), 'data', 'remove-bg-prompts.json');
-const APIMART_BASE = 'https://api.apimart.ai';
-const MODEL = 'gpt-image-2';
+// 图片供应商配置：只从环境变量读，默认值就是现在的 APIMart 配置
+const IMAGE_API_BASE_URL = (process.env.IMAGE_API_BASE_URL || 'https://api.apimart.ai').replace(
+  /\/+$/,
+  '',
+);
+const IMAGE_API_MODEL = process.env.IMAGE_API_MODEL || 'gpt-image-2';
 
 const SCENE_IDS = ['portrait', 'product', 'pet', 'complex', 'element', 'idphoto'] as const;
 type SceneId = (typeof SCENE_IDS)[number];
@@ -142,15 +156,15 @@ async function fetchWithTimeout(url: string, init: RequestInit, timeoutMs: numbe
   }
 }
 
-// 调 APIMart（只传 JSON，不传密钥以外的内容；返回里不含密钥）
-async function apimartJson(
+// 调图片供应商（只传 JSON，不传密钥以外的内容；返回里不含密钥）
+async function providerJson(
   method: 'GET' | 'POST',
   apiPath: string,
   apiKey: string,
   body?: unknown,
 ): Promise<{ status: number; data: unknown }> {
   const res = await fetchWithTimeout(
-    `${APIMART_BASE}${apiPath}`,
+    `${IMAGE_API_BASE_URL}${apiPath}`,
     {
       method,
       headers: {
@@ -282,7 +296,7 @@ function detectImageType(buffer: Buffer): 'image/jpeg' | 'image/png' | 'image/we
 }
 
 // 结果图只从公开 http(s) 地址下载：内网、回环、局域网地址一律不碰。
-// 链接是 APIMart 返回的、不是用户直接给的，但多一道关总没错。
+// 链接是图片供应商返回的、不是用户直接给的，但多一道关总没错。
 // 注意：这里只验字面地址，不做 DNS 解析；域名解析到内网的残余风险仍在，真要堵死得做 DNS 钉死。
 function isPublicHttpUrl(raw: string): boolean {
   let u: URL;
@@ -341,6 +355,20 @@ async function downloadImage(url: string): Promise<{ buffer: Buffer; contentType
   throw new Error('too many redirects');
 }
 
+// 把取到的结果转成 base64 data URL：本身就是 data URL 直接用；
+// 是 http(s) 链接就由服务端下载回来再转（走上面的下载校验：公开地址、图片类型、20MB 上限）。
+// 失败返回 null（不抛错，调用方按“取图失败”回）。
+async function resolveImageResult(found: string): Promise<string | null> {
+  if (found.startsWith('data:image/')) return found;
+  try {
+    const { buffer, contentType } = await downloadImage(found);
+    return `data:${contentType};base64,${buffer.toString('base64')}`;
+  } catch (err) {
+    console.error('Remove-bg: download failed', err instanceof Error ? err.message : 'unknown');
+    return null;
+  }
+}
+
 // GET - 返回场景配置（工具页加载场景列表和当前提示词用）
 export async function GET() {
   try {
@@ -387,17 +415,21 @@ export async function POST(request: NextRequest) {
     config.scenes.find((s) => s.id === scene) ?? DEFAULT_SCENES.find((s) => s.id === scene)!;
   const prompt = `${sceneConfig.prompt}${OUTPUT_SUFFIX}`;
 
-  // 3. 密钥只从服务端环境变量读；没有就报中文友好错，不泄露任何密钥信息
-  const apiKey = process.env.APIMART_API_KEY;
+  // 3. 密钥只从服务端环境变量读：优先 IMAGE_API_KEY，没配就回退 APIMART_API_KEY
+  // （现在的 key 不用动）；没有就报中文友好错，不泄露任何密钥信息
+  const apiKey = process.env.IMAGE_API_KEY || process.env.APIMART_API_KEY;
   if (!apiKey) {
-    console.error('Remove-bg: APIMART_API_KEY is not configured');
+    console.error('Remove-bg: IMAGE_API_KEY is not configured');
     return NextResponse.json(
-      { success: false, error: '图片处理服务还没配置，请联系管理员在服务器上配置 APIMART_API_KEY' },
+      {
+        success: false,
+        error: '图片处理服务还没配置，请联系管理员在服务器上配置 IMAGE_API_KEY（或 APIMART_API_KEY）',
+      },
       { status: 500 },
     );
   }
 
-  // 4. 原图转 base64 发给 APIMart
+  // 4. 原图转 base64 发给图片供应商
   let buffer: Buffer;
   try {
     buffer = Buffer.from(await file.arrayBuffer());
@@ -415,8 +447,8 @@ export async function POST(request: NextRequest) {
   // 5. 提交任务（只提交一次，不自动重传：重传会重复扣费）
   let submit: { status: number; data: unknown };
   try {
-    submit = await apimartJson('POST', '/v1/images/generations', apiKey, {
-      model: MODEL,
+    submit = await providerJson('POST', '/v1/images/generations', apiKey, {
+      model: IMAGE_API_MODEL,
       prompt,
       n: 1,
       size,
@@ -446,49 +478,49 @@ export async function POST(request: NextRequest) {
     console.error('Remove-bg: submit upstream status', submit.status);
     return NextResponse.json({ success: false, error: '图片处理服务暂时不可用，请稍后重试' }, { status: 502 });
   }
+  // 6. 拿图：提交返回两种都认——
+  // ① 有 task_id → 异步供应商，往下轮询任务状态再取图；
+  // ② 没 task_id 但直接给了图（b64_json 或图片链接）→ 同步供应商，直接用，不轮询。
+  // 先看 task_id 再看图：异步供应商的提交返回里万一带了别的链接，也不会被当成图。
   const taskId = extractTaskId(submit.data);
-  if (!taskId) {
-    console.error('Remove-bg: no task_id in submit response');
-    return NextResponse.json({ success: false, error: '提交失败，请重试' }, { status: 502 });
-  }
-
-  // 6. 轮询任务状态（只轮询，不重新提交）
-  const deadline = Date.now() + POLL_DEADLINE_MS;
-  let lastPayload: unknown = null;
-  while (true) {
-    if (Date.now() > deadline) {
-      return NextResponse.json({ success: false, error: '处理超时，请重试' }, { status: 504 });
+  let found: string | null = null;
+  if (taskId) {
+    // 6a. 轮询任务状态（只轮询，不重新提交）
+    const deadline = Date.now() + POLL_DEADLINE_MS;
+    let lastPayload: unknown = null;
+    while (true) {
+      if (Date.now() > deadline) {
+        return NextResponse.json({ success: false, error: '处理超时，请重试' }, { status: 504 });
+      }
+      await sleep(POLL_INTERVAL_MS);
+      let poll: { status: number; data: unknown };
+      try {
+        poll = await providerJson('GET', `/v1/tasks/${encodeURIComponent(taskId)}`, apiKey);
+      } catch {
+        continue;
+      }
+      lastPayload = poll.data;
+      const state = extractStatus(poll.data);
+      if (state && !PENDING_STATUS.has(state)) break;
+      if (!state && collectImageResult(poll.data)) break;
     }
-    await sleep(POLL_INTERVAL_MS);
-    let poll: { status: number; data: unknown };
-    try {
-      poll = await apimartJson('GET', `/v1/tasks/${encodeURIComponent(taskId)}`, apiKey);
-    } catch {
-      continue;
+    found = collectImageResult(lastPayload);
+    if (!found) {
+      console.error('Remove-bg: no image in task result');
+      return NextResponse.json({ success: false, error: '处理失败，请换一张图片重试' }, { status: 502 });
     }
-    lastPayload = poll.data;
-    const state = extractStatus(poll.data);
-    if (state && !PENDING_STATUS.has(state)) break;
-    if (!state && collectImageResult(poll.data)) break;
+  } else {
+    found = collectImageResult(submit.data);
+    if (!found) {
+      console.error('Remove-bg: no task_id or image in submit response');
+      return NextResponse.json({ success: false, error: '提交失败，请重试' }, { status: 502 });
+    }
   }
 
   // 7. 取图：有 base64 就直接用；是链接就由服务端下载回来再转 base64 返回
-  const found = collectImageResult(lastPayload);
-  if (!found) {
-    console.error('Remove-bg: no image in task result');
-    return NextResponse.json({ success: false, error: '处理失败，请换一张图片重试' }, { status: 502 });
-  }
-  let imageUrl: string;
-  if (found.startsWith('data:image/')) {
-    imageUrl = found;
-  } else {
-    try {
-      const { buffer: buf, contentType } = await downloadImage(found);
-      imageUrl = `data:${contentType};base64,${buf.toString('base64')}`;
-    } catch (err) {
-      console.error('Remove-bg: download failed', err instanceof Error ? err.message : 'unknown');
-      return NextResponse.json({ success: false, error: '取图失败，请重试' }, { status: 502 });
-    }
+  const imageUrl = await resolveImageResult(found);
+  if (!imageUrl) {
+    return NextResponse.json({ success: false, error: '取图失败，请重试' }, { status: 502 });
   }
 
   return NextResponse.json({ success: true, data: { imageUrl, scene } });
