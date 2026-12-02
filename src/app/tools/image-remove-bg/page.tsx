@@ -704,7 +704,7 @@ export default function ImageRemoveBgPage() {
                   {[
                     { title: '一键去背景', desc: '上传图片自动抠，不用手动涂抹，10 秒左右出图' },
                     { title: '按场景抠', desc: '肖像、产品、宠物等 6 种场景，提示词各不相同，抠得更准' },
-                    { title: '边缘精细处理', desc: '发丝、毛发边缘更干净，不留白边，可放大修边' },
+                    { title: '边缘精细处理', desc: '发丝、毛发边缘更干净，不留白边' },
                     { title: '透明 PNG 导出', desc: '底色透明，直接放进海报、详情页里用' },
                   ].map((f) => (
                     <div key={f.title} className="flex gap-2">
@@ -748,7 +748,7 @@ export default function ImageRemoveBgPage() {
                   {[
                     { b: '抠证件照：', t: '选证件照场景，直接换白底或蓝底' },
                     { b: '抠商品图：', t: '选产品场景，透明底放进海报直接用' },
-                    { b: '边缘有残留：', t: '放大后用“修边”涂一下就干净' },
+                    { b: '边缘有残留：', t: '换个场景再抠一次，或换张背景简单点的图' },
                   ].map((tip) => (
                     <div key={tip.b} className="flex gap-2">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />

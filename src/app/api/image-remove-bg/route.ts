@@ -24,8 +24,15 @@ const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const PENDING_STATUS = new Set(['submitted', 'queued', 'processing', 'running', 'pending']);
 const SUBMIT_TIMEOUT_MS = 90_000;
 const POLL_INTERVAL_MS = 3000;
-const POLL_DEADLINE_MS = 120_000;
+// 轮询最长 110 秒：留出单次轮询（30 秒）的余量，避免前端 150 秒先超时、服务端还在跑
+const POLL_DEADLINE_MS = 110_000;
 const DOWNLOAD_TIMEOUT_MS = 60_000;
+// 结果图下载上限 20MB（抠图结果一般 1–2MB）；超过就拒收，不把整包读进内存
+const MAX_DOWNLOAD_BYTES = 20 * 1024 * 1024;
+const MAX_DOWNLOAD_REDIRECTS = 3;
+// 请求体声明上限：5MB 图片 + multipart 边界和字段头的余量；
+// 先看 content-length 再解析，避免超大请求体先占满内存才被拦
+const MAX_REQUEST_BYTES = MAX_FILE_SIZE + 256 * 1024;
 
 // 固定追加的输出要求（技术性要求，不由后台改；后台改的是各场景的提示词）
 const OUTPUT_SUFFIX = '输出背景透明的 PNG 图片，主体保持原样，不要重绘主体。';
@@ -89,15 +96,35 @@ const DEFAULT_CONFIG: PromptsConfig = {
   scenes: DEFAULT_SCENES,
 };
 
+// 单个场景结构是否完整（id 在白名单、提示词非空）
+function isValidScene(s: unknown): s is SceneConfig {
+  if (!s || typeof s !== 'object') return false;
+  const scene = s as { id?: unknown; name?: unknown; description?: unknown; prompt?: unknown };
+  return (
+    typeof scene.id === 'string' &&
+    (SCENE_IDS as readonly string[]).includes(scene.id) &&
+    typeof scene.name === 'string' &&
+    typeof scene.description === 'string' &&
+    typeof scene.prompt === 'string' &&
+    scene.prompt.trim().length > 0
+  );
+}
+
 // 读取提示词配置（每次请求都重新读文件，后台改完立即生效，不用重启）
 async function readPromptsConfig(): Promise<PromptsConfig> {
   try {
     const data = await fs.readFile(PROMPTS_PATH, 'utf-8');
     const parsed = JSON.parse(data) as PromptsConfig;
-    if (!parsed || !Array.isArray(parsed.scenes) || parsed.scenes.length === 0) {
+    if (!parsed || !Array.isArray(parsed.scenes)) {
       return DEFAULT_CONFIG;
     }
-    return parsed;
+    // 只留结构完整的场景；损坏的条目丢弃，不进提示词——
+    // 不然提示词是 undefined，拼出来的 "undefined…" 会发给模型白扣一次费
+    const scenes = parsed.scenes.filter(isValidScene);
+    if (scenes.length === 0) {
+      return DEFAULT_CONFIG;
+    }
+    return { ...parsed, scenes };
   } catch {
     return DEFAULT_CONFIG;
   }
@@ -230,6 +257,90 @@ function closestSize(buffer: Buffer): string {
   }
 }
 
+// 按文件头判断真实图片类型（MIME 是浏览器填的，能伪造；改后缀的假图在这里拦下，省一次扣费）
+function detectImageType(buffer: Buffer): 'image/jpeg' | 'image/png' | 'image/webp' | null {
+  if (buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) {
+    return 'image/jpeg';
+  }
+  if (
+    buffer.length >= 8 &&
+    buffer[0] === 0x89 &&
+    buffer[1] === 0x50 &&
+    buffer[2] === 0x4e &&
+    buffer[3] === 0x47
+  ) {
+    return 'image/png';
+  }
+  if (
+    buffer.length >= 12 &&
+    buffer.toString('ascii', 0, 4) === 'RIFF' &&
+    buffer.toString('ascii', 8, 12) === 'WEBP'
+  ) {
+    return 'image/webp';
+  }
+  return null;
+}
+
+// 结果图只从公开 http(s) 地址下载：内网、回环、局域网地址一律不碰。
+// 链接是 APIMart 返回的、不是用户直接给的，但多一道关总没错。
+// 注意：这里只验字面地址，不做 DNS 解析；域名解析到内网的残余风险仍在，真要堵死得做 DNS 钉死。
+function isPublicHttpUrl(raw: string): boolean {
+  let u: URL;
+  try {
+    u = new URL(raw);
+  } catch {
+    return false;
+  }
+  if (u.protocol !== 'http:' && u.protocol !== 'https:') return false;
+  const host = u.hostname.toLowerCase();
+  if (host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.local')) return false;
+  const v4 = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (v4) {
+    const a = Number(v4[1]);
+    const b = Number(v4[2]);
+    if (a === 0 || a === 10 || a === 127) return false;
+    if (a === 172 && b >= 16 && b <= 31) return false;
+    if (a === 192 && b === 168) return false;
+    if (a === 169 && b === 254) return false;
+  }
+  if (host === '::1' || host === '[::1]') return false;
+  return true;
+}
+
+// 下载结果图：手动跟跳转（每跳都重新验地址）、校验是图片、
+// 边读边数，超过 20MB 就停，不把整包读进内存
+async function downloadImage(url: string): Promise<{ buffer: Buffer; contentType: string }> {
+  let current = url;
+  for (let hop = 0; hop <= MAX_DOWNLOAD_REDIRECTS; hop++) {
+    if (!isPublicHttpUrl(current)) throw new Error('result url not allowed');
+    const res = await fetchWithTimeout(current, { redirect: 'manual' }, DOWNLOAD_TIMEOUT_MS);
+    if (res.status >= 300 && res.status < 400) {
+      const loc = res.headers.get('location');
+      if (!loc) throw new Error(`download status ${res.status}`);
+      current = new URL(loc, current).toString();
+      continue;
+    }
+    if (!res.ok) throw new Error(`download status ${res.status}`);
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.startsWith('image/')) throw new Error('download is not an image');
+    const declared = Number(res.headers.get('content-length') || 0);
+    if (declared > MAX_DOWNLOAD_BYTES) throw new Error('download too large');
+    const reader = res.body?.getReader();
+    if (!reader) throw new Error('download body unavailable');
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_DOWNLOAD_BYTES) throw new Error('download too large');
+      chunks.push(value);
+    }
+    return { buffer: Buffer.concat(chunks), contentType: contentType.split(';')[0] };
+  }
+  throw new Error('too many redirects');
+}
+
 // GET - 返回场景配置（工具页加载场景列表和当前提示词用）
 export async function GET() {
   try {
@@ -242,7 +353,12 @@ export async function GET() {
 
 // POST - 抠图：multipart 里传 image 文件和 scene
 export async function POST(request: NextRequest) {
-  // 1. 解析并校验
+  // 1. 解析并校验：先看声明的请求体大小，超了直接拒，不解析
+  // （formData 会把整个体读进内存；不先拦，500MB 的包也能把内存占满）
+  const declaredLength = Number(request.headers.get('content-length') || 0);
+  if (declaredLength > MAX_REQUEST_BYTES) {
+    return NextResponse.json({ success: false, error: '图片不能超过 5MB' }, { status: 400 });
+  }
   let formData: FormData;
   try {
     formData = await request.formData();
@@ -287,6 +403,11 @@ export async function POST(request: NextRequest) {
     buffer = Buffer.from(await file.arrayBuffer());
   } catch {
     return NextResponse.json({ success: false, error: '图片读取失败，请换一张试试' }, { status: 400 });
+  }
+  // 只认文件头（魔数）：MIME 是浏览器填的，能伪造；改后缀的假图在这里拦下，省一次扣费
+  const detectedType = detectImageType(buffer);
+  if (!detectedType || detectedType !== file.type) {
+    return NextResponse.json({ success: false, error: '图片内容和格式对不上，请换一张试试' }, { status: 400 });
   }
   const dataUrl = `data:${file.type};base64,${buffer.toString('base64')}`;
   const size = closestSize(buffer);
@@ -362,12 +483,8 @@ export async function POST(request: NextRequest) {
     imageUrl = found;
   } else {
     try {
-      const res = await fetchWithTimeout(found, {}, DOWNLOAD_TIMEOUT_MS);
-      if (!res.ok) throw new Error(`download status ${res.status}`);
-      const contentType = res.headers.get('content-type') || '';
-      if (!contentType.startsWith('image/')) throw new Error('download is not an image');
-      const buf = Buffer.from(await res.arrayBuffer());
-      imageUrl = `data:${contentType.split(';')[0]};base64,${buf.toString('base64')}`;
+      const { buffer: buf, contentType } = await downloadImage(found);
+      imageUrl = `data:${contentType};base64,${buf.toString('base64')}`;
     } catch (err) {
       console.error('Remove-bg: download failed', err instanceof Error ? err.message : 'unknown');
       return NextResponse.json({ success: false, error: '取图失败，请重试' }, { status: 502 });

@@ -68,15 +68,34 @@ export const DEFAULT_PROMPTS: RemoveBgPromptsConfig = {
 // 配置文件路径
 const CONFIG_PATH = path.join(process.cwd(), 'data', 'remove-bg-prompts.json');
 
+// 单个场景结构是否完整（id 在白名单、提示词非空）
+function isValidScene(s: unknown): s is RemoveBgScene {
+  if (!s || typeof s !== 'object') return false;
+  const scene = s as { id?: unknown; name?: unknown; description?: unknown; prompt?: unknown };
+  return (
+    typeof scene.id === 'string' &&
+    (SCENE_IDS as readonly string[]).includes(scene.id) &&
+    typeof scene.name === 'string' &&
+    typeof scene.description === 'string' &&
+    typeof scene.prompt === 'string' &&
+    scene.prompt.trim().length > 0
+  );
+}
+
 // 读取提示词配置（每次请求都重新读文件，后台改完立即生效，不用重启）
 async function readPromptsConfig(): Promise<RemoveBgPromptsConfig> {
   try {
     const data = await fs.readFile(CONFIG_PATH, 'utf-8');
     const parsed = JSON.parse(data) as RemoveBgPromptsConfig;
-    if (!parsed || !Array.isArray(parsed.scenes) || parsed.scenes.length === 0) {
+    if (!parsed || !Array.isArray(parsed.scenes)) {
       return DEFAULT_PROMPTS;
     }
-    return parsed;
+    // 只留结构完整的场景；损坏的条目丢弃，全坏了回默认配置
+    const scenes = parsed.scenes.filter(isValidScene);
+    if (scenes.length === 0) {
+      return DEFAULT_PROMPTS;
+    }
+    return { ...parsed, scenes };
   } catch {
     return DEFAULT_PROMPTS;
   }
