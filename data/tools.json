@@ -209,5 +209,17 @@
     "href": "/tools/unit-converter",
     "visible": true,
     "order": 14
+  },
+  {
+    "id": "image-remove-bg",
+    "name": "AI 抠图",
+    "description": "AI 一键去背景，按肖像、产品、宠物等场景抠图，可换底色导出",
+    "icon": "Scissors",
+    "color": "bg-emerald-500",
+    "category": "图像工具",
+    "href": "/tools/image-remove-bg",
+    "visible": true,
+    "order": 15,
+    "badge": "NEW"
   }
 ]
