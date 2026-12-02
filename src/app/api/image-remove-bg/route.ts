@@ -1,0 +1,378 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { promises as fs } from 'fs';
+import path from 'path';
+import sizeOf from 'image-size';
+
+// AI 抠图服务端接口（只跑在服务器上，浏览器摸不到密钥）
+// 密钥只从服务端环境变量 process.env.APIMART_API_KEY 读；
+// 绝不把密钥写进代码、日志和返回内容，也不要在任何地方记录密钥。
+// 调用 APIMart 走的是它家 /v1/images/generations + image_urls 的改图路子
+// （见 custom.apimart 的 helper）：提交拿 task_id，再轮询 /v1/tasks/{id} 取图。
+// 注意：APIMart 没有抠图专用模型，这里用 gpt-image-2 按场景提示词改图，
+// 透明底能不能出、结果是链接还是 base64，都要靠真机测试来验。
+
+const PROMPTS_PATH = path.join(process.cwd(), 'data', 'remove-bg-prompts.json');
+const APIMART_BASE = 'https://api.apimart.ai';
+const MODEL = 'gpt-image-2';
+
+const SCENE_IDS = ['portrait', 'product', 'pet', 'complex', 'element', 'idphoto'] as const;
+type SceneId = (typeof SCENE_IDS)[number];
+
+const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const MAX_FILE_SIZE = 5 * 1024 * 1024;
+
+const PENDING_STATUS = new Set(['submitted', 'queued', 'processing', 'running', 'pending']);
+const SUBMIT_TIMEOUT_MS = 90_000;
+const POLL_INTERVAL_MS = 3000;
+const POLL_DEADLINE_MS = 120_000;
+const DOWNLOAD_TIMEOUT_MS = 60_000;
+
+// 固定追加的输出要求（技术性要求，不由后台改；后台改的是各场景的提示词）
+const OUTPUT_SUFFIX = '输出背景透明的 PNG 图片，主体保持原样，不要重绘主体。';
+
+interface SceneConfig {
+  id: string;
+  name: string;
+  description: string;
+  prompt: string;
+}
+
+interface PromptsConfig {
+  version: number;
+  updatedAt: string;
+  scenes: SceneConfig[];
+}
+
+// 默认场景（与 data/remove-bg-prompts.json 保持一致；JSON 缺失或损坏时兜底）
+const DEFAULT_SCENES: SceneConfig[] = [
+  {
+    id: 'portrait',
+    name: '肖像',
+    description: '发丝细节留住',
+    prompt: '保留人物发丝、手指细节，边缘自然过渡，背景全部去掉。',
+  },
+  {
+    id: 'product',
+    name: '产品',
+    description: '边缘干净利落',
+    prompt: '保留产品完整轮廓，边缘干净利落，阴影自然，背景全部去掉。',
+  },
+  {
+    id: 'pet',
+    name: '宠物',
+    description: '毛发蓬松自然',
+    prompt: '保留宠物毛发蓬松感，边缘柔和不生硬，背景全部去掉。',
+  },
+  {
+    id: 'complex',
+    name: '复杂场景',
+    description: '背景再杂也分得清',
+    prompt: '背景再杂也先分清主体，只留主体，边缘不残留，背景全部去掉。',
+  },
+  {
+    id: 'element',
+    name: '抠元素',
+    description: '只抠主体',
+    prompt: '只抠画面里的主体元素，其他东西全部去掉，边缘干净。',
+  },
+  {
+    id: 'idphoto',
+    name: '证件照',
+    description: '面部清晰，换底色',
+    prompt: '按证件照标准抠，面部清晰端正，背景全部去掉，方便换底色。',
+  },
+];
+
+const DEFAULT_CONFIG: PromptsConfig = {
+  version: 1,
+  updatedAt: '2026-12-02',
+  scenes: DEFAULT_SCENES,
+};
+
+// 读取提示词配置（每次请求都重新读文件，后台改完立即生效，不用重启）
+async function readPromptsConfig(): Promise<PromptsConfig> {
+  try {
+    const data = await fs.readFile(PROMPTS_PATH, 'utf-8');
+    const parsed = JSON.parse(data) as PromptsConfig;
+    if (!parsed || !Array.isArray(parsed.scenes) || parsed.scenes.length === 0) {
+      return DEFAULT_CONFIG;
+    }
+    return parsed;
+  } catch {
+    return DEFAULT_CONFIG;
+  }
+}
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function fetchWithTimeout(url: string, init: RequestInit, timeoutMs: number): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// 调 APIMart（只传 JSON，不传密钥以外的内容；返回里不含密钥）
+async function apimartJson(
+  method: 'GET' | 'POST',
+  apiPath: string,
+  apiKey: string,
+  body?: unknown,
+): Promise<{ status: number; data: unknown }> {
+  const res = await fetchWithTimeout(
+    `${APIMART_BASE}${apiPath}`,
+    {
+      method,
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    },
+    method === 'POST' ? SUBMIT_TIMEOUT_MS : 30_000,
+  );
+  const text = await res.text();
+  let data: unknown = null;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    data = null;
+  }
+  return { status: res.status, data };
+}
+
+function extractTaskId(payload: unknown): string | null {
+  if (!payload || typeof payload !== 'object') return null;
+  const data = (payload as { data?: unknown }).data;
+  if (Array.isArray(data) && data.length > 0) {
+    const t = (data[0] as { task_id?: unknown }).task_id;
+    return typeof t === 'string' && t ? t : null;
+  }
+  if (data && typeof data === 'object') {
+    const t = (data as { task_id?: unknown }).task_id;
+    return typeof t === 'string' && t ? t : null;
+  }
+  return null;
+}
+
+function extractStatus(payload: unknown): string | null {
+  if (!payload || typeof payload !== 'object') return null;
+  const data = (payload as { data?: unknown }).data;
+  if (data && typeof data === 'object' && !Array.isArray(data)) {
+    const s = (data as { status?: unknown }).status;
+    return typeof s === 'string' ? s : null;
+  }
+  if (Array.isArray(data) && data.length > 0) {
+    const s = (data[0] as { status?: unknown }).status;
+    return typeof s === 'string' ? s : null;
+  }
+  return null;
+}
+
+// 从任务结果里取图：优先 b64_json，其次 http 链接。
+// 注意跳过 image_urls（那是回显的输入原图，不能当结果）。
+function collectImageResult(payload: unknown): string | null {
+  const b64s: string[] = [];
+  const urls: string[] = [];
+  const walk = (obj: unknown, key = ''): void => {
+    if (typeof obj === 'string') {
+      if (key === 'b64_json' && obj.length > 0) {
+        b64s.push(`data:image/png;base64,${obj}`);
+        return;
+      }
+      if (obj.startsWith('http://') || obj.startsWith('https://')) urls.push(obj);
+      return;
+    }
+    if (Array.isArray(obj)) {
+      obj.forEach((v) => walk(v, key));
+      return;
+    }
+    if (obj && typeof obj === 'object') {
+      for (const [k, v] of Object.entries(obj)) {
+        if (k === 'image_urls') continue;
+        walk(v, k);
+      }
+    }
+  };
+  const data = (payload as { data?: unknown } | null)?.data ?? payload;
+  walk(data);
+  return b64s[0] ?? urls[0] ?? null;
+}
+
+// 按原图长宽比选最接近的输出尺寸（改图时输出比例跟原图走，不裁不拉伸）
+const SIZE_OPTIONS: Array<{ value: string; ratio: number }> = [
+  { value: '1:1', ratio: 1 },
+  { value: '4:3', ratio: 4 / 3 },
+  { value: '3:4', ratio: 3 / 4 },
+  { value: '16:9', ratio: 16 / 9 },
+  { value: '9:16', ratio: 9 / 16 },
+  { value: '3:2', ratio: 3 / 2 },
+  { value: '2:3', ratio: 2 / 3 },
+];
+
+function closestSize(buffer: Buffer): string {
+  try {
+    const { width, height } = sizeOf(buffer);
+    if (!width || !height) return '1:1';
+    const ratio = width / height;
+    let best = SIZE_OPTIONS[0];
+    for (const opt of SIZE_OPTIONS) {
+      if (Math.abs(Math.log(opt.ratio / ratio)) < Math.abs(Math.log(best.ratio / ratio))) {
+        best = opt;
+      }
+    }
+    return best.value;
+  } catch {
+    return '1:1';
+  }
+}
+
+// GET - 返回场景配置（工具页加载场景列表和当前提示词用）
+export async function GET() {
+  try {
+    const config = await readPromptsConfig();
+    return NextResponse.json({ success: true, data: { scenes: config.scenes } });
+  } catch {
+    return NextResponse.json({ success: false, error: '读取抠图场景配置失败' }, { status: 500 });
+  }
+}
+
+// POST - 抠图：multipart 里传 image 文件和 scene
+export async function POST(request: NextRequest) {
+  // 1. 解析并校验
+  let formData: FormData;
+  try {
+    formData = await request.formData();
+  } catch {
+    return NextResponse.json({ success: false, error: '请求格式不对，请重新上传' }, { status: 400 });
+  }
+  const file = formData.get('image') as File | null;
+  if (!file || typeof file.arrayBuffer !== 'function') {
+    return NextResponse.json({ success: false, error: '请先上传一张图片' }, { status: 400 });
+  }
+  if (!ALLOWED_TYPES.includes(file.type)) {
+    return NextResponse.json({ success: false, error: '只支持 JPG / PNG / WebP' }, { status: 400 });
+  }
+  if (file.size > MAX_FILE_SIZE) {
+    return NextResponse.json({ success: false, error: '图片不能超过 5MB' }, { status: 400 });
+  }
+  const rawScene = formData.get('scene');
+  const scene: SceneId =
+    typeof rawScene === 'string' && (SCENE_IDS as readonly string[]).includes(rawScene)
+      ? (rawScene as SceneId)
+      : 'portrait';
+
+  // 2. 读提示词（每次请求重新读，后台改完立即生效）
+  const config = await readPromptsConfig();
+  const sceneConfig =
+    config.scenes.find((s) => s.id === scene) ?? DEFAULT_SCENES.find((s) => s.id === scene)!;
+  const prompt = `${sceneConfig.prompt}${OUTPUT_SUFFIX}`;
+
+  // 3. 密钥只从服务端环境变量读；没有就报中文友好错，不泄露任何密钥信息
+  const apiKey = process.env.APIMART_API_KEY;
+  if (!apiKey) {
+    console.error('Remove-bg: APIMART_API_KEY is not configured');
+    return NextResponse.json(
+      { success: false, error: '图片处理服务还没配置，请联系管理员在服务器上配置 APIMART_API_KEY' },
+      { status: 500 },
+    );
+  }
+
+  // 4. 原图转 base64 发给 APIMart
+  let buffer: Buffer;
+  try {
+    buffer = Buffer.from(await file.arrayBuffer());
+  } catch {
+    return NextResponse.json({ success: false, error: '图片读取失败，请换一张试试' }, { status: 400 });
+  }
+  const dataUrl = `data:${file.type};base64,${buffer.toString('base64')}`;
+  const size = closestSize(buffer);
+
+  // 5. 提交任务（只提交一次，不自动重传：重传会重复扣费）
+  let submit: { status: number; data: unknown };
+  try {
+    submit = await apimartJson('POST', '/v1/images/generations', apiKey, {
+      model: MODEL,
+      prompt,
+      n: 1,
+      size,
+      resolution: '1K',
+      image_urls: [dataUrl],
+    });
+  } catch (err) {
+    if (err instanceof Error && err.name === 'AbortError') {
+      return NextResponse.json({ success: false, error: '提交超时，请重试' }, { status: 504 });
+    }
+    console.error('Remove-bg: submit failed', err instanceof Error ? err.message : 'unknown');
+    return NextResponse.json({ success: false, error: '图片处理服务暂时不可用，请稍后重试' }, { status: 502 });
+  }
+  if (submit.status === 401 || submit.status === 403) {
+    return NextResponse.json(
+      { success: false, error: '图片处理服务未授权，请联系管理员检查服务器配置' },
+      { status: 502 },
+    );
+  }
+  if (submit.status === 402) {
+    return NextResponse.json({ success: false, error: '图片处理服务余额不足，请联系管理员充值' }, { status: 502 });
+  }
+  if (submit.status === 429) {
+    return NextResponse.json({ success: false, error: '请求太频繁，请稍等再试' }, { status: 502 });
+  }
+  if (submit.status < 200 || submit.status >= 300) {
+    console.error('Remove-bg: submit upstream status', submit.status);
+    return NextResponse.json({ success: false, error: '图片处理服务暂时不可用，请稍后重试' }, { status: 502 });
+  }
+  const taskId = extractTaskId(submit.data);
+  if (!taskId) {
+    console.error('Remove-bg: no task_id in submit response');
+    return NextResponse.json({ success: false, error: '提交失败，请重试' }, { status: 502 });
+  }
+
+  // 6. 轮询任务状态（只轮询，不重新提交）
+  const deadline = Date.now() + POLL_DEADLINE_MS;
+  let lastPayload: unknown = null;
+  while (true) {
+    if (Date.now() > deadline) {
+      return NextResponse.json({ success: false, error: '处理超时，请重试' }, { status: 504 });
+    }
+    await sleep(POLL_INTERVAL_MS);
+    let poll: { status: number; data: unknown };
+    try {
+      poll = await apimartJson('GET', `/v1/tasks/${encodeURIComponent(taskId)}`, apiKey);
+    } catch {
+      continue;
+    }
+    lastPayload = poll.data;
+    const state = extractStatus(poll.data);
+    if (state && !PENDING_STATUS.has(state)) break;
+    if (!state && collectImageResult(poll.data)) break;
+  }
+
+  // 7. 取图：有 base64 就直接用；是链接就由服务端下载回来再转 base64 返回
+  const found = collectImageResult(lastPayload);
+  if (!found) {
+    console.error('Remove-bg: no image in task result');
+    return NextResponse.json({ success: false, error: '处理失败，请换一张图片重试' }, { status: 502 });
+  }
+  let imageUrl: string;
+  if (found.startsWith('data:image/')) {
+    imageUrl = found;
+  } else {
+    try {
+      const res = await fetchWithTimeout(found, {}, DOWNLOAD_TIMEOUT_MS);
+      if (!res.ok) throw new Error(`download status ${res.status}`);
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.startsWith('image/')) throw new Error('download is not an image');
+      const buf = Buffer.from(await res.arrayBuffer());
+      imageUrl = `data:${contentType.split(';')[0]};base64,${buf.toString('base64')}`;
+    } catch (err) {
+      console.error('Remove-bg: download failed', err instanceof Error ? err.message : 'unknown');
+      return NextResponse.json({ success: false, error: '取图失败，请重试' }, { status: 502 });
+    }
+  }
+
+  return NextResponse.json({ success: true, data: { imageUrl, scene } });
+}

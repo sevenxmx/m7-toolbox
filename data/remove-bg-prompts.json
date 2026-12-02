@@ -1,0 +1,42 @@
+{
+  "scenes": [
+    {
+      "description": "发丝细节留住",
+      "id": "portrait",
+      "name": "肖像",
+      "prompt": "保留人物发丝、手指细节，边缘自然过渡，背景全部去掉。"
+    },
+    {
+      "description": "边缘干净利落",
+      "id": "product",
+      "name": "产品",
+      "prompt": "保留产品完整轮廓，边缘干净利落，阴影自然，背景全部去掉。"
+    },
+    {
+      "description": "毛发蓬松自然",
+      "id": "pet",
+      "name": "宠物",
+      "prompt": "保留宠物毛发蓬松感，边缘柔和不生硬，背景全部去掉。"
+    },
+    {
+      "description": "背景再杂也分得清",
+      "id": "complex",
+      "name": "复杂场景",
+      "prompt": "背景再杂也先分清主体，只留主体，边缘不残留，背景全部去掉。"
+    },
+    {
+      "description": "只抠主体",
+      "id": "element",
+      "name": "抠元素",
+      "prompt": "只抠画面里的主体元素，其他东西全部去掉，边缘干净。"
+    },
+    {
+      "description": "面部清晰，换底色",
+      "id": "idphoto",
+      "name": "证件照",
+      "prompt": "按证件照标准抠，面部清晰端正，背景全部去掉，方便换底色。"
+    }
+  ],
+  "updatedAt": "2026-12-02",
+  "version": 1
+}
