@@ -25,6 +25,12 @@ interface RemoveBgPromptsConfig {
 // 默认提示词（与 data/remove-bg-prompts.json 保持一致）
 const DEFAULT_SCENES: RemoveBgScene[] = [
   {
+    id: 'complex',
+    name: '通用抠图',
+    description: '背景再杂也分得清',
+    prompt: '背景再杂也先分清主体，只留主体，边缘不残留，背景全部去掉。',
+  },
+  {
     id: 'portrait',
     name: '肖像',
     description: '发丝细节留住',
@@ -41,12 +47,6 @@ const DEFAULT_SCENES: RemoveBgScene[] = [
     name: '宠物',
     description: '毛发蓬松自然',
     prompt: '保留宠物毛发蓬松感，边缘柔和不生硬，背景全部去掉。',
-  },
-  {
-    id: 'complex',
-    name: '复杂场景',
-    description: '背景再杂也分得清',
-    prompt: '背景再杂也先分清主体，只留主体，边缘不残留，背景全部去掉。',
   },
   {
     id: 'element',

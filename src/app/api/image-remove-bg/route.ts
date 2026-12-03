@@ -413,7 +413,10 @@ export async function POST(request: NextRequest) {
   const config = await readPromptsConfig();
   const sceneConfig =
     config.scenes.find((s) => s.id === scene) ?? DEFAULT_SCENES.find((s) => s.id === scene)!;
-  const prompt = `${sceneConfig.prompt}${OUTPUT_SUFFIX}`;
+  // 备注（可选）：客户的具体抠图要求，最多 500 字，拼进提示词一起发给模型
+  const rawNote = formData.get('note');
+  const note = typeof rawNote === 'string' ? rawNote.trim().slice(0, 500) : '';
+  const prompt = `${sceneConfig.prompt}${note ? `补充要求：${note}` : ''}${OUTPUT_SUFFIX}`;
 
   // 3. 密钥只从服务端环境变量读：优先 IMAGE_API_KEY，没配就回退 APIMART_API_KEY
   // （现在的 key 不用动）；没有就报中文友好错，不泄露任何密钥信息

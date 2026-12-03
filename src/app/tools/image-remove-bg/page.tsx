@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
+import { Textarea } from '@/components/ui/textarea';
 import { ToolHeader } from '@/components/tool-header';
 import {
   Upload,
@@ -35,6 +36,12 @@ interface SceneConfig {
 
 const DEFAULT_SCENES: SceneConfig[] = [
   {
+    id: 'complex',
+    name: '通用抠图',
+    description: '背景再杂也分得清',
+    prompt: '背景再杂也先分清主体，只留主体，边缘不残留，背景全部去掉。',
+  },
+  {
     id: 'portrait',
     name: '肖像',
     description: '发丝细节留住',
@@ -51,12 +58,6 @@ const DEFAULT_SCENES: SceneConfig[] = [
     name: '宠物',
     description: '毛发蓬松自然',
     prompt: '保留宠物毛发蓬松感，边缘柔和不生硬，背景全部去掉。',
-  },
-  {
-    id: 'complex',
-    name: '复杂场景',
-    description: '背景再杂也分得清',
-    prompt: '背景再杂也先分清主体，只留主体，边缘不残留，背景全部去掉。',
   },
   {
     id: 'element',
@@ -99,7 +100,8 @@ export default function ImageRemoveBgPage() {
   const [resultUrl, setResultUrl] = useState('');
   const [resultSize, setResultSize] = useState<{ w: number; h: number } | null>(null);
   const [scenes, setScenes] = useState<SceneConfig[]>(DEFAULT_SCENES);
-  const [scene, setScene] = useState('portrait');
+  const [scene, setScene] = useState('complex');
+  const [note, setNote] = useState('');
   const [bg, setBg] = useState('transparent');
   const [customBg, setCustomBg] = useState('#f59e0b');
   const [format, setFormat] = useState<'png' | 'jpg'>('png');
@@ -194,6 +196,7 @@ export default function ImageRemoveBgPage() {
       const formData = new FormData();
       formData.append('image', file);
       formData.append('scene', scene);
+      if (note.trim()) formData.append('note', note.trim());
       const response = await fetch('/api/image-remove-bg', {
         method: 'POST',
         body: formData,
@@ -290,7 +293,8 @@ export default function ImageRemoveBgPage() {
 
   const handleReset = () => {
     clearImage();
-    setScene('portrait');
+    setScene('complex');
+    setNote('');
     setBg('transparent');
     setFormat('png');
     setSliderPos(50);
@@ -426,6 +430,20 @@ export default function ImageRemoveBgPage() {
                 <p className="text-[11px] leading-snug text-muted-foreground">
                   提示词在后台改：后台 → AI 抠图设置，每个场景的提示词都能改，改完立即生效，不用重新上线。
                 </p>
+                <div className="space-y-1.5">
+                  <Label htmlFor="remove-bg-note" className="text-xs">备注（可选）</Label>
+                  <Textarea
+                    id="remove-bg-note"
+                    value={note}
+                    onChange={(e) => setNote(e.target.value)}
+                    placeholder="比如：只要左边那个人、不要右边的包、边缘再干净一点"
+                    rows={3}
+                    className="text-xs"
+                  />
+                  <p className="text-[11px] leading-snug text-muted-foreground">
+                    写客户的具体要求，会跟场景提示词一起发给 AI；不写就按场景默认抠。
+                  </p>
+                </div>
               </CardContent>
             </Card>
 

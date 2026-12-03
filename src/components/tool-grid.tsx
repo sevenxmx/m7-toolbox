@@ -44,7 +44,7 @@ export function ToolGrid({ mode = 'full', initialToolConfigs, initialTools }: To
 
   const [tools, setTools] = useState<Tool[]>(resolvedTools);
   const [loading, setLoading] = useState(!resolvedTools.length);
-  const [showByCategory, setShowByCategory] = useState(false);
+  const [showByCategory, setShowByCategory] = useState(true);
   const { searchQuery, setSearchQuery, selectedCategory, setSelectedCategory } = useSearch();
 
   // 仅在未传入任何初始数据时才客户端加载
@@ -251,7 +251,7 @@ export function ToolGrid({ mode = 'full', initialToolConfigs, initialTools }: To
       <>
         <ToolBar />
 
-        {/* 平铺模式 - 默认 */}
+        {/* 平铺模式 */}
         {!showByCategory && (
           <>
             {/* 小屏：垂直紧凑卡片 3列 */}
