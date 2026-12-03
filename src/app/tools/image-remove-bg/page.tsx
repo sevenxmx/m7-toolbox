@@ -76,7 +76,7 @@ const DEFAULT_SCENES: SceneConfig[] = [
 const SUPPORTED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 // 抠图接口可能要等模型跑几十秒；超时只报一次错，不自动重传（每次提交都会扣费）
-const PROCESS_TIMEOUT_MS = 150_000;
+const PROCESS_TIMEOUT_MS = 300_000;
 
 // 背景色选项（transparent = 棋盘格，代表透明）
 const BG_OPTIONS: Array<{ value: string; label: string; color: string | null }> = [
@@ -214,7 +214,7 @@ export default function ImageRemoveBgPage() {
     } catch (err) {
       clearTimeout(timer);
       if (err instanceof DOMException && err.name === 'AbortError') {
-        toast.error('处理超时（150 秒没回音），请重试');
+        toast.error('处理超时（300 秒没回音），请重试');
       } else {
         toast.error(err instanceof Error ? err.message : '抠图失败，请重试');
       }
