@@ -221,5 +221,17 @@
     "visible": true,
     "order": 15,
     "badge": "NEW"
+  },
+  {
+    "badge": "NEW",
+    "category": "图像工具",
+    "color": "bg-blue-500",
+    "description": "一键换白底蓝底红底，按一寸二寸规格裁剪，排版成整张打印",
+    "href": "/tools/id-photo",
+    "icon": "IdCard",
+    "id": "id-photo",
+    "name": "证件照换背景",
+    "order": 16,
+    "visible": true
   }
 ]

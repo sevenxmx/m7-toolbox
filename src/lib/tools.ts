@@ -37,6 +37,7 @@ import {
   Shield,
   Volume2,
   Crop,
+  IdCard,
 } from 'lucide-react';
 
 // 工具类型定义
@@ -90,6 +91,7 @@ export const ICON_MAP: Record<string, LucideIcon> = {
   Shield,
   Volume2,
   Crop,
+  IdCard,
   Weather: Cloud,
 };
 
