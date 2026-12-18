@@ -585,23 +585,17 @@ export default function IdPhotoPage() {
                 <CardTitle className="text-base">3. 证件照规格</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="flex flex-wrap gap-2">
+                <select
+                  value={specId}
+                  onChange={(e) => setSpecId(e.target.value)}
+                  className="w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-sm"
+                >
                   {PHOTO_SPECS.map((s) => (
-                    <button
-                      key={s.id}
-                      type="button"
-                      onClick={() => setSpecId(s.id)}
-                      className={optionButtonClass(specId === s.id)}
-                    >
-                      {s.name}
-                      {s.id !== 'custom' && (
-                        <span className="ml-1 text-xs opacity-80">
-                          {s.w}×{s.h}
-                        </span>
-                      )}
-                    </button>
+                    <option key={s.id} value={s.id}>
+                      {s.id === 'custom' ? s.name : `${s.name} ${s.w}×${s.h}mm`}
+                    </option>
                   ))}
-                </div>
+                </select>
                 {specId === 'custom' && (
                   <div className="flex items-center gap-3 text-sm text-gray-700">
                     <Label>宽(mm)</Label>
@@ -635,21 +629,17 @@ export default function IdPhotoPage() {
               <CardContent className="space-y-5">
                 <div>
                   <Label className="mb-2 block">相纸</Label>
-                  <div className="flex flex-wrap gap-2">
+                  <select
+                    value={paperId}
+                    onChange={(e) => setPaperId(e.target.value)}
+                    className="w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-sm"
+                  >
                     {PAPER_SPECS.map((p) => (
-                      <button
-                        key={p.id}
-                        type="button"
-                        onClick={() => setPaperId(p.id)}
-                        className={optionButtonClass(paperId === p.id)}
-                      >
-                        {p.name}
-                        <span className="ml-1 text-xs opacity-80">
-                          {p.w}×{p.h}
-                        </span>
-                      </button>
+                      <option key={p.id} value={p.id}>
+                        {`${p.name} ${p.w}×${p.h}mm`}
+                      </option>
                     ))}
-                  </div>
+                  </select>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
