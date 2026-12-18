@@ -247,11 +247,11 @@ export default function IdPhotoPage() {
     [drawSingle, layout, spec, lineColor, lineWidth],
   );
 
-  // 预览重绘（单张按 150 DPI 画、排版按 72 DPI 画，够看清又不卡）
+  // 预览重绘（按 300 DPI 画，预览不糊；下载按所选 DPI）
   useEffect(() => {
     if (!sourceReady) return;
-    if (singleCanvasRef.current) drawSingle(singleCanvasRef.current, 150);
-    if (layoutCanvasRef.current) drawLayout(layoutCanvasRef.current, 72);
+    if (singleCanvasRef.current) drawSingle(singleCanvasRef.current, 300);
+    if (layoutCanvasRef.current) drawLayout(layoutCanvasRef.current, 300);
   }, [sourceReady, drawSingle, drawLayout]);
 
   const loadFile = useCallback((f: File) => {
