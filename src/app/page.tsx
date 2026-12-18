@@ -2,6 +2,8 @@ import { readFile } from 'fs/promises';
 import { join } from 'path';
 import { HomeClient } from '@/components/home-client';
 
+export const dynamic = 'force-dynamic';
+
 // 工具数据类型（与 ToolConfig 保持一致）
 interface ToolItem {
   id: string;
