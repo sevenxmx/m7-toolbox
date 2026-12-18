@@ -547,7 +547,7 @@ export default function IdPhotoPage() {
                       onPointerDown={handlePreviewPointerDown}
                       onPointerMove={handlePreviewPointerMove}
                       onPointerUp={handlePreviewPointerUp}
-                      className="max-h-80 w-auto cursor-move touch-none rounded-md border border-gray-200 shadow-sm"
+                      className="h-auto max-h-80 w-auto max-w-full cursor-move touch-none rounded-md border border-gray-200 shadow-sm"
                       style={{ aspectRatio: `${spec.w} / ${spec.h}` }}
                     />
                     <p className="text-xs text-gray-500">拖动照片调整位置，滑杆缩放大小</p>
@@ -734,11 +734,8 @@ export default function IdPhotoPage() {
                 </div>
 
                 {activeSrc && layout.count > 0 && (
-                  <div className="flex justify-center">
-                    <canvas
-                      ref={layoutCanvasRef}
-                      className="max-h-96 w-auto rounded-md border border-gray-200 shadow-sm"
-                    />
+                  <div className="w-full overflow-hidden rounded-md border border-gray-200 shadow-sm">
+                    <canvas ref={layoutCanvasRef} className="block h-auto w-full max-w-full" />
                   </div>
                 )}
 
